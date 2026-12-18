@@ -35,7 +35,7 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"\$\{[\w.-]+\}"),                 # ${name}
     re.compile(r"\$t\([^)]+\)"),                  # $t(key)
     re.compile(r"%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdifuxXoegG]\b"),  # %s, %1$s, %d (ej "% om" / "% done")
-    re.compile(r"\{([a-zA-Z_][\w.-]*)(?:,\s*(?:number|date|time|plural|select|selectordinal))?"),  # {var} / ICU
+    re.compile(r"\{\s*([a-zA-Z_][\w.-]*)(?:\s*\}|\s*,\s*(?:number|date|time|plural|select|selectordinal)\b)"),  # {var} / ICU
 ]
 
 HTML_TAG_RE = re.compile(r"</?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?/?>")
@@ -87,17 +87,73 @@ def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
     return out
 
 
+def _extract_icu_placeholders(text: str) -> list[str]:
+    """Extrahera {var} och ICU-variabler ({var, plural/select/...}) utan falska träffar på greninnehåll som one {Day}."""
+    found: list[str] = []
+    i = 0
+    n = len(text)
+    icu_head = re.compile(r"^\s*([a-zA-Z_][\w.-]*)\s*(?:,\s*(number|date|time|plural|select|selectordinal)\b)?")
+    while i < n:
+        if text[i] != "{":
+            i += 1
+            continue
+        # Hitta matchande avslutande '}' på samma nivå
+        depth = 0
+        j = i
+        while j < n:
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if depth != 0:
+            i += 1
+            continue
+        inner = text[i + 1 : j]
+        m = icu_head.match(inner)
+        if m:
+            var = m.group(1)
+            kind = m.group(2)
+            rest = inner[m.end() :].strip()
+            if kind is None and rest == "":
+                found.append("{" + var + "}")
+            elif kind in {"number", "date", "time"}:
+                found.append("{" + var + "}")
+            elif kind in {"plural", "select", "selectordinal"}:
+                found.append("{" + var + "}")
+                # Plocka enbart variabler inuti grenarnas { ... }-block
+                k = m.end()
+                while k < len(inner):
+                    if inner[k] == "{":
+                        bdepth = 0
+                        bstart = k + 1
+                        while k < len(inner):
+                            if inner[k] == "{":
+                                bdepth += 1
+                            elif inner[k] == "}":
+                                bdepth -= 1
+                                if bdepth == 0:
+                                    break
+                            k += 1
+                        if bdepth == 0:
+                            found.extend(_extract_icu_placeholders(inner[bstart:k]))
+                    k += 1
+        i = j + 1
+    return found
+
+
 def extract_placeholders(text: str) -> Counter[str]:
     found: list[str] = []
-    # Undvik dubbelträffar genom att extrahera dubbla måsvingar först
+    # Undvik dubbelträffar genom att extrahera dubbla måsvingar m.fl. först
     cleaned = text
     for pat in PLACEHOLDER_PATTERNS[:5]:
         for m in pat.finditer(cleaned):
             found.append(m.group(0))
         cleaned = pat.sub(" ", cleaned)
-    # Enkla {var} eller ICU {count, plural, ...}
-    for m in PLACEHOLDER_PATTERNS[5].finditer(cleaned):
-        found.append("{" + m.group(1) + "}")
+    # Enkla {var} och nästlade ICU {count, plural, one {...} other {...}}
+    found.extend(_extract_icu_placeholders(cleaned))
     return Counter(found)
 
 
