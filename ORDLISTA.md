@@ -233,7 +233,10 @@ Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder s
 
 - **Protokoll, standarder och akronymer:** `API`, `CLI`, `MCP`, `REST`, `GraphQL`, `gRPC`, `SSH`, `TLS`, `SSL`, `DNS`, `DHCP`, `VPN`, `HTTP`, `HTTPS`, `SMTP`, `IMAP`, `LDAP`, `OIDC`, `OAuth`, `SAML`, `SSO`, `JSON`, `YAML`, `XML`, `CSV`, `SQL`, `URL`, `URI`, `IP`, `UUID`, `JWT`, `RBAC`, `CORS`, `CI/CD`.
 - **Tekniska begrepp i infrastruktur och utveckling:** `Docker`, `container` (pl. *containrar*), `Kubernetes`, `Pod`, `Webhook` (pl. *webhooks*), `Cron` / `cron-jobb`, `Cache` (*cacha*, *cacheminne*), `Proxy`, `Reverse proxy` (*omvänd proxy*), `Token` (*API-token*), `Slug`, `Markdown`, `Regex` (*reguljärt uttryck* i nybörjarvänliga appar), `Pull Request` (i Git-verktyg), `Repository` (*kodarkiv* i allmänna texter, *repo/repository* i Git-verktyg), `Bucket` (S3), `Prompt` (AI), `LLM`, `Plugin` (*tillägg* i slutanvändarappar, *plugin* i tekniska verktyg).
-- **Egennamn och produktnamn:** Översätt aldrig varumärken eller produktnamn.
+- **Egennamn och produktnamn:** Översätt, ändra eller böj **aldrig** varumärken eller produktnamn — lägg inte heller på svenskt genitiv-`-s`!
+  - Fel: *"Open Notebooks API-server"*, *"Doclings standardprompt"*, *"GitHubs anropsgränser"*
+  - Rätt: *"API-servern för Open Notebook"*, *"standardprompten i Docling"*, *"anropsgränserna hos GitHub"*
+  - Vid sammansättning: bindestreck med oförändrat grundnamn (`GitHub-arkiv`, `Docker-behållare`).
 
 ---
 
@@ -253,9 +256,10 @@ Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder s
    - Svenska citattecken: raka `"` (i kod/JSON) eller typografiska `”…”` beroende på projektets konvention — blanda inte `“...”` och `„...”`.
    - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter).
    - Utropstecken: sparsamt! Svenska användare upplever ofta engelskans många utropstecken som påträngande.
-5. **Plurals (ICU / gettext):**
+5. **Plurals (ICU / gettext) och opluraliserade räknare:**
    - Svenska har två pluralformer: `one` (`n == 1`) och `other` (`n != 1`, inklusive `0`).
    - Exempel: `one: "{count} fil"`, `other: "{count} filer"`. (Om källan har `=0`, behåll den, t.ex. `=0: "Inga filer"`.)
+   - **När källkoden saknar pluralhantering** (t.ex. `{count} {t('common.completed')}` eller `"{{count}} selected"`): använd inte en svensk pluralform som bara passar för `2+` (`1 slutförda`, `1 valda`). Välj en oböjlig form som fungerar för `0`, `1` och `N`: t.ex. `"slutfört"`, `"klart"`, `"misslyckades"`, eller `"Valda: {{count}}"`.
 6. **Undvik direkta översättningar av engelska felmönster:**
    - `"Failed to load users"` → `"Det gick inte att läsa in användare"` / `"Kunde inte ladda användare"` (inte *"Misslyckades att ladda användare"*).
    - `"Are you sure you want to delete this item?"` → `"Vill du ta bort det här objektet?"` (kortare och naturligare än *"Är du säker på att du vill…"* när det upprepas överallt, men båda fungerar).

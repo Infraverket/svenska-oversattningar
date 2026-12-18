@@ -23,9 +23,9 @@ Många översättnings-PR:er avvisas inte för att svenskan är dålig, utan fö
 1. **Finns i Infraverkets katalog?** Vi prioriterar aktivt underhållna open source-projekt (OSI-licens) som finns i katalogen på [infraverket.eu](https://infraverket.eu/programvara/).
 2. **Saknas svenska (eller är täckningen låg)?** Kontrollera både huvudgrenen (`main`/`master`) och **öppna Pull Requests** så att vi inte krockar med någon annans pågående svenska PR.
 3. **Läs `CONTRIBUTING.md`, `AGENTS.md`, `README.md` och `.github/PULL_REQUEST_TEMPLATE.md`:**
-   - **Weblate / Crowdin / Transifex?** Om projektet uttryckligen säger att språkfiler *endast* tas emot via Weblate/Crowdin (och inte via GitHub PR), skicka **inte** en PR med språkfiler. Antingen bidrar vi på deras översättningsplattform, eller väljer ett annat projekt.
+   - **Weblate / Crowdin / Transifex / Locize / POEditor?** Om projektet uttryckligen säger (eller har automatiserade synk-PR:er som visar) att språkfiler hanteras via en extern lokaliseringsplattform (t.ex. Crowdin, Locize, POEditor, Weblate, Transifex), skicka **inte** en manuell GitHub-PR med språkfiler — den riskerar att skrivas över av botar eller avvisas. Antingen bidrar vi på deras översättningsplattform, eller väljer ett annat projekt.
    - **AI-policy?** Om projektet uttryckligen förbjuder AI-assisterade bidrag, respektera det helt och gå vidare till nästa kandidat.
-   - **Issue-first-regel?** Om projektet ber bidragsgivare öppna ett issue/diskussion först — gör det!
+   - **Issue-first / Ready-gate?** Vissa projekt (t.ex. Goose) stänger PR:er som inte implementerar ett förhandsgodkänt (`Ready`) issue. Öppna alltid ett issue först och invänta godkännande när projektets regler kräver det.
 4. **Befintligt i18n-ramverk:** Börja alltid med projekt som redan har en ren språkfilsstruktur (t.ex. JSON, YAML, `.po`/gettext, Fluent `.ftl`, `i18next`, `vue-i18n`, `next-intl`) och en tydlig språkväxlare. Vi bygger inte om källkodens arkitektur i ett översättningsbidrag.
 5. **Rimlig omfattning:** Börja gärna med projekt på ca **150–2 500 strängar** (eller avgränsade moduler) där vi kan verifiera varenda fil och sammanhang noggrant, snarare än 30 000-strängars monoliter på dag ett.
 6. **Aktivitet:** Kontrollera att projektet faktiskt mergear PR:er (t.ex. commits/merges senaste 90 dagarna).
@@ -65,6 +65,8 @@ När en sträng bara består av 1–3 ord (t.ex. `"Stock"`, `"Run"`, `"Clear"`, 
    - **Imperativ i knappar och åtgärder:** *Spara*, *Avbryt*, *Ta bort*, *Kopiera*, *Lägg till*, *Uppdatera*.
    - **Raka, begripliga felmeddelanden:** Tydligt vad som gick fel och vad användaren kan göra — ingen robotisk svengelska.
    - **Längdmedvetenhet:** Svenska blir ofta 15–25 % längre än engelska. I trånga knappar, tabellhuvuden och sidomenyer väljer vi en kort, naturlig svensk formulering framför en ordagrann men lång.
+   - **Ändra eller böj aldrig produkt- och varumärkesnamn — inte ens svenskt genitiv-`-s`:** Grundnamnet på programvaran och tredjepartstjänster måste alltid vara 100 % exakt (`Open Notebook`, `Docling`, `GitHub`, `Docker`). Skriv **aldrig** *"Open Notebooks API-server"*, *"Doclings standardprompt"* eller *"GitHubs anropsgränser"* — det både förändrar varumärket och flaggas ofta som stavfel i kodgranskningar. Använd i stället prepositionsuttryck (*"API-servern för Open Notebook"*, *"standardprompten i Docling"*, *"anropsgränserna hos GitHub"*) eller sammansättning med bindestreck (*"GitHub-arkiv"*).
+   - **Opluraliserade räknaretiketter (`{count} {t('key')}`):** Många engelska gränssnitt lägger ett tal direkt före en enkel översättningsnyckel utan pluralhantering (t.ex. `{completed} {t('common.completed')}` eller `"{{count}} selected"`), eftersom engelska particip är oböjliga. Använd **aldrig** en svensk pluralform som blir grammatiskt fel vid `1` (*"1 slutförda"*, *"1 valda"*). Välj en **oböjlig svensk form** som fungerar lika bra för `0`, `1` och flera (t.ex. neutrum/supinum `"slutfört"`, verb `"misslyckades"`, eller prefix `"Valda: {{count}}"`), så undviker vi dessutom att behöva ändra delade upstream-komponenter och alla andra språk i en avgränsad språk-PR.
 3. **Orörda tekniska markörer:**
    - Platshållare: `{name}`, `{{count}}`, `%s`, `%1$s`, `$t(key)`, `:count` — **får aldrig översättas eller tappas bort**.
    - ICU MessageFormat-nyckelord: `plural`, `select`, `one`, `other`, `=0` — **får aldrig översättas** (svenska använder `one` och `other`, men behåll eventuella explicita `=0` om källan har dem!).
@@ -78,7 +80,7 @@ När utkastet är klart görs ett separat **gransknings- och korrekturläsningsp
 
 1. **Ordlistekoll:** Översätts samma engelska kärnterm likadant överallt i appen? (Inte *arbetsyta* på ett ställe, *arbetsområde* på nästa och *workspace* på tredje.)
 2. **Falska vänner & svengelska:** Skanna särskilt efter klassiska fallgropar ur [`ORDLISTA.md`](ORDLISTA.md) (*actually → egentligen*, *eventually → så småningom*, *stock → lager*, *library → bibliotek*, *directory → katalog*, *support → stöd*, *invalid → ogiltig*, *failed to → det gick inte att / kunde inte*).
-3. **Särskrivningar och böjningsfel:** Kontrollera sammansatta ord och en/ett-kongruens (*en mapp / ett konto*, *ingen / inget / inga*).
+3. **Särskrivningar, varumärken och böjningsfel:** Kontrollera sammansatta ord, en/ett-kongruens (*en mapp / ett konto*, *ingen / inget / inga*), att **inga produkt- eller varumärkesnamn har fått genitiv-`-s`**, samt att opluraliserade räknaretiketter (`{count} ...`) fungerar grammatiskt även när antalet är `1`.
 4. **Kontextkoll av korta knappar och menyer:** Läs alla 1–2-ordssträngar i ett svep — felöversättningar som *stock → aktie* eller *save → rädda* avslöjas direkt när man granskar dem med domänglasögon.
 5. **Kvarlämnad engelska:** Kontrollera alla strängar som är identiska med engelska — ska de verkligen vara oförändrade (t.ex. `API`, `OK`, `SSH`, produktnamn) eller råkade något missas?
 
@@ -90,13 +92,14 @@ Innan något committas körs alltid:
 
 1. **Vårt valideringsskript** (för JSON-kataloger):
    ```bash
-   python3 scripts/validate_i18n.py <en.json> <sv.json>
+   python3 scripts/validate_i18n.py <en.json> <sv.json> --brand "<Produktnamn>"
    ```
-   Kontrollerar 100 % nyckelmatchning, bevarade platshållare, balanserade HTML/Markdown-taggar, tomma värden, identiska strängar och längdavvikelser.
+   Kontrollerar 100 % nyckelmatchning, bevarade platshållare, balanserade HTML/Markdown-taggar, tomma värden, förbjudet genitiv-`-s` på varumärken/produktnamn, opluraliserade räknaretiketter, identiska strängar och längdavvikelser.
 2. **Format- och projektspecifika kontroller:**
    - `.po`/gettext: `msgfmt --check --check-format sv.po`
    - YAML/JSON: strikt parser-kontroll + samma indentering/radslut/nyckelordning som projektet använder (minimal, ren diff!).
    - Projektets egna i18n-tester, linter och build-kommando (och språkregistrering i t.ex. språklistan/indexfilen så att svenska faktiskt går att välja i UI!).
+   - **Verifiera nya tester noga:** Om vi lägger till enhetstester (t.ex. för datum- och tidslokal), kontrollera att testet faktiskt har assertions för **varje beteende** som testnamnet lovar (t.ex. både datumformatering *och* relativ tidssträng som `formatDistanceStrict`).
 3. **Visuell kontroll där möjligt:** Om appen går att köra lokalt i en container/dev-server, starta den med svenska valt och klicka igenom huvudvyer, inställningar och dialoger för att fånga kapade knappar och radbrytningar.
 
 ---

@@ -8,11 +8,13 @@ Kontrollerar en svensk språkfil mot källspråket (normalt engelska):
   - Bevarade platshållare ({var}, {{var}}, %{var}, %s/%d/%1$s, :var, $t(...))
   - Balanserade HTML-taggar jämfört med källan
   - Bevarade Markdown-länkmål och backtick-kodblock
+  - Förbjudet genitiv-s på produkt- och varumärkesnamn (--brand + kända tekniknamn)
+  - Varning för opluraliserade svenska räknaretiketter ({{count}} slutförda/valda m.fl.)
   - Varning för strängar som är identiska med källspråket (för manuell granskning)
   - Varning för kraftig längdökning på korta UI-etiketter (knappar/flikar)
 
 Användning:
-  python3 scripts/validate_i18n.py en.json sv.json
+  python3 scripts/validate_i18n.py en.json sv.json --brand "Open Notebook"
   python3 scripts/validate_i18n.py en.json sv.json --strict
 """
 
@@ -51,6 +53,24 @@ ALLOW_IDENTICAL = {
     "markdown", "regex", "beta", "alpha", "pro", "enterprise", "team",
     "offline", "online", "logo", "favicon", "theme", "slug", "port", "host",
 }
+
+# Kända teknik- och tjänstenamn som aldrig ska få svenskt genitiv-s i UI-texter.
+# Utökas vid körning med projektets egna produktnamn via --brand "<Namn>".
+DEFAULT_BRANDS = [
+    "GitHub", "GitLab", "Docker", "OpenAI", "Anthropic", "Google", "Gemini",
+    "Ollama", "Markdown", "YouTube", "Spotify", "Telegram", "WeChat", "Discord",
+    "Slack", "Notion", "Obsidian", "SurrealDB", "Docling", "Firecrawl",
+    "Crawl4AI", "Cloudflare", "Vercel", "Supabase", "PostgreSQL", "MinIO",
+    "Raycast", "OpenRouter", "Hugging Face", "LangChain", "Perplexity",
+    "Mistral", "DeepSeek", "Groq", "Stripe", "PayPal", "Apple", "Android",
+]
+
+# Svenska pluralbundna particip/adjektiv direkt efter en opluraliserad räknare.
+UNPLURALIZED_COUNT_RE = re.compile(
+    r"(?:\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}|%[sd])\s+"
+    r"(slutförda|valda|klara|misslyckade|markerade|aktiva|tillgängliga|uppladdade|sparade)\b",
+    re.IGNORECASE,
+)
 
 
 def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
@@ -99,9 +119,27 @@ def load_json(path: Path) -> Any:
         sys.exit(2)
 
 
-def validate(source_path: Path, target_path: Path) -> tuple[list[str], list[str], dict[str, int]]:
+def build_brand_patterns(extra_brands: list[str]) -> list[tuple[str, re.Pattern[str]]]:
+    seen: set[str] = set()
+    patterns: list[tuple[str, re.Pattern[str]]] = []
+    for raw in [*extra_brands, *DEFAULT_BRANDS]:
+        name = raw.strip()
+        if not name or name in seen or name[-1].lower() in {"s", "x", "z"}:
+            continue
+        seen.add(name)
+        pat = re.compile(rf"(?<![\wÅÄÖåäö]){re.escape(name)}s(?![\wÅÄÖåäö-])")
+        patterns.append((name, pat))
+    return patterns
+
+
+def validate(
+    source_path: Path,
+    target_path: Path,
+    extra_brands: list[str] | None = None,
+) -> tuple[list[str], list[str], dict[str, int]]:
     src = flatten(load_json(source_path))
     tgt = flatten(load_json(target_path))
+    brand_patterns = build_brand_patterns(extra_brands or [])
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -148,6 +186,19 @@ def validate(source_path: Path, target_path: Path) -> tuple[list[str], list[str]
         if src_urls != tgt_urls:
             errors.append(f"[MARKDOWN-LÄNK] {k}: källa={src_urls} vs mål={tgt_urls}")
 
+        # Kontrollera förbjudet genitiv-s på produkt- och varumärkesnamn
+        for brand, bpat in brand_patterns:
+            if bpat.search(tv) and not bpat.search(sv):
+                errors.append(
+                    f"[VARUMÄRKE/GENITIV] {k}: '{brand}s' i '{tv}' (skriv om med preposition i stället)"
+                )
+
+        # Flagga opluraliserade räknare med pluralbundet svenskt particip/adjektiv
+        if UNPLURALIZED_COUNT_RE.search(tv) and not re.search(r"_(zero|one|two|few|many|other)$", k):
+            warnings.append(
+                f"[PLURAL/RÄKNARE] {k}: '{tv}' (kontrollera vad som visas vid antal = 1)"
+            )
+
         # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)
         if 3 <= len(sv.strip()) <= 20 and len(tv.strip()) > max(len(sv.strip()) * 2.2, len(sv.strip()) + 14):
             warnings.append(
@@ -175,11 +226,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Validera svensk JSON-översättning mot källspråk.")
     parser.add_argument("source", type=Path, help="Källspråksfil (t.ex. en.json)")
     parser.add_argument("target", type=Path, help="Målspråksfil (t.ex. sv.json)")
+    parser.add_argument("--brand", action="append", default=[], help="Produktnamn/varumärke som aldrig får genitiv-s (kan anges flera gånger)")
     parser.add_argument("--strict", action="store_true", help="Returnera felkod även vid varningar")
     parser.add_argument("--max-warnings", type=int, default=40, help="Max antal varningar att skriva ut")
     args = parser.parse_args()
 
-    errors, warnings, stats = validate(args.source, args.target)
+    errors, warnings, stats = validate(args.source, args.target, extra_brands=args.brand)
 
     print(
         f"Nycklar: {stats['target_keys']}/{stats['source_keys']} "
