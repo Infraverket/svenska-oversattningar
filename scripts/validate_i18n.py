@@ -34,7 +34,7 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"%\{[\w.-]+\}"),                  # %{name}
     re.compile(r"\$\{[\w.-]+\}"),                 # ${name}
     re.compile(r"\$t\([^)]+\)"),                  # $t(key)
-    re.compile(r"%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?[sdifuxXoegG]"),  # %s, %1$s, %d
+    re.compile(r"%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdifuxXoegG]\b"),  # %s, %1$s, %d (ej "% om" / "% done")
     re.compile(r"\{([a-zA-Z_][\w.-]*)(?:,\s*(?:number|date|time|plural|select|selectordinal))?"),  # {var} / ICU
 ]
 

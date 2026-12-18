@@ -40,6 +40,8 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Open Notebook** | [infraverket.eu/programvara/open-notebook/](https://infraverket.eu/programvara/open-notebook/) | PR inskickad | 2026-12-18 | — | [Infraverket/open-notebook](https://github.com/Infraverket/open-notebook/tree/feat/i18n-sv-SE) · [PR #1752](https://github.com/lfnovo/open-notebook/pull/1752) |
 | **Blinko** | [infraverket.eu/programvara/blinko/](https://infraverket.eu/programvara/blinko/) | PR inskickad | 2026-12-18 | — | [Infraverket/blinko](https://github.com/Infraverket/blinko/tree/i18n-sv) · [PR #1308](https://github.com/blinkospace/blinko/pull/1308) |
 | **Krayin CRM** | [infraverket.eu/programvara/krayin-crm/](https://infraverket.eu/programvara/krayin-crm/) | PR inskickad | 2026-12-18 | — | [Infraverket/laravel-crm](https://github.com/Infraverket/laravel-crm/tree/feat/i18n-sv) · [PR #2835](https://github.com/krayin/laravel-crm/pull/2835) |
+| **Backrest** | [infraverket.eu/programvara/backrest/](https://infraverket.eu/programvara/backrest/) | PR inskickad | 2026-12-18 | — | [Infraverket/backrest](https://github.com/Infraverket/backrest/tree/feat/i18n-sv) · [PR #1522](https://github.com/garethgeorge/backrest/pull/1522) |
+| **RAGFlow** | [infraverket.eu/programvara/ragflow/](https://infraverket.eu/programvara/ragflow/) | PR inskickad | 2026-12-18 | — | [Infraverket/ragflow](https://github.com/Infraverket/ragflow/tree/feat/i18n-sv) · [PR #23872](https://github.com/infiniflow/ragflow/pull/23872) |
 
 ---
 
