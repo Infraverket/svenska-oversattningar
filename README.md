@@ -45,6 +45,10 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **ChartDB** | [infraverket.eu/programvara/chartdb/](https://infraverket.eu/programvara/chartdb/) | PR inskickad | 2026-12-18 | — | [Infraverket/chartdb](https://github.com/Infraverket/chartdb/tree/feat/i18n-sv) · [PR #1197](https://github.com/chartdb/chartdb/pull/1197) |
 | **Dozzle** | [infraverket.eu/programvara/dozzle/](https://infraverket.eu/programvara/dozzle/) | PR inskickad | 2026-12-18 | — | [Infraverket/dozzle](https://github.com/Infraverket/dozzle/tree/feat/i18n-sv) · [PR #5845](https://github.com/amir20/dozzle/pull/5845) |
 | **ezBookkeeping** | [infraverket.eu/programvara/ezbookkeeping/](https://infraverket.eu/programvara/ezbookkeeping/) | PR inskickad | 2026-12-18 | — | [Infraverket/ezbookkeeping](https://github.com/Infraverket/ezbookkeeping/tree/feat/i18n-sv) · [PR #811](https://github.com/mayswind/ezbookkeeping/pull/811) |
+| **Leantime** | [infraverket.eu/programvara/leantime/](https://infraverket.eu/programvara/leantime/) | PR inskickad | 2026-12-18 | — | [Infraverket/leantime](https://github.com/Infraverket/leantime/tree/feature/i18n-sv-complete) · [PR #4287](https://github.com/Leantime/leantime/pull/4287) |
+| **ChiefOnboarding** | [infraverket.eu/programvara/chiefonboarding/](https://infraverket.eu/programvara/chiefonboarding/) | PR inskickad | 2026-12-18 | — | [Infraverket/ChiefOnboarding](https://github.com/Infraverket/ChiefOnboarding/tree/feat/i18n-sv) · [PR #698](https://github.com/chiefonboarding/ChiefOnboarding/pull/698) |
+| **OpenClockwork** | [infraverket.eu/programvara/openclockwork/](https://infraverket.eu/programvara/openclockwork/) | Publik fork (upstream låst för externa PR) | 2026-12-18 | — | [Infraverket/openclockwork](https://github.com/Infraverket/openclockwork/tree/feat/i18n-sv) |
+| **HeyForm** | [infraverket.eu/programvara/heyform/](https://infraverket.eu/programvara/heyform/) | PR inskickad | 2026-12-18 | — | [Infraverket/heyform](https://github.com/Infraverket/heyform/tree/feat/i18n-sv) · [PR #486](https://github.com/heyform/heyform/pull/486) |
 
 ---
 
