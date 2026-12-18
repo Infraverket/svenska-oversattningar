@@ -63,12 +63,20 @@ DEFAULT_BRANDS = [
     "Crawl4AI", "Cloudflare", "Vercel", "Supabase", "PostgreSQL", "MinIO",
     "Raycast", "OpenRouter", "Hugging Face", "LangChain", "Perplexity",
     "Mistral", "DeepSeek", "Groq", "Stripe", "PayPal", "Apple", "Android",
+    "SiYuan", "Zotero", "VS Code", "Rust", "Electron", "Figma", "Photoshop",
+    "After Effects", "Premiere Pro", "Blender", "OpenEXR", "ArtCraft", "Microsoft",
 ]
 
 # Svenska pluralbundna particip/adjektiv direkt efter en opluraliserad räknare.
 UNPLURALIZED_COUNT_RE = re.compile(
     r"(?:\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}|%[sd])\s+"
     r"(slutförda|valda|klara|misslyckade|markerade|aktiva|tillgängliga|uppladdade|sparade)\b",
+    re.IGNORECASE,
+)
+
+# Vanligt danskt/norskt läckage när nb/da använts som referensspråk.
+NORDIC_LEAK_RE = re.compile(
+    r"[æøÆØ]|\b(?:dokumenterer|vedhæft\w*|indbakke\w*|udbakke\w*|nøglering\w*|indstilling\w*|kladde\w*|lagre|slette)\b",
     re.IGNORECASE,
 )
 
@@ -253,6 +261,13 @@ def validate(
         if UNPLURALIZED_COUNT_RE.search(tv) and not re.search(r"_(zero|one|two|few|many|other)$", k):
             warnings.append(
                 f"[PLURAL/RÄKNARE] {k}: '{tv}' (kontrollera vad som visas vid antal = 1)"
+            )
+
+        # Flagga misstänkt danskt/norskt läckage (när det inte redan finns i källtexten)
+        m_nordic = NORDIC_LEAK_RE.search(tv)
+        if m_nordic and not NORDIC_LEAK_RE.search(sv):
+            warnings.append(
+                f"[NORDISKT LÄCKAGE] {k}: '{m_nordic.group(0)}' i '{tv}'"
             )
 
         # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)

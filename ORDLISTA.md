@@ -65,6 +65,19 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Breadcrumb** | *Brödsmula* | **Brödsmulor / Länkstig**. |
 | **You're viewing...** | *Du visar...* (betyder *display/show*!) | **Den här sidan visas...** eller **Du tittar på...** (aktivt *visa* på svenska betyder visa upp för någon annan!). |
 | **in `{{language}}`** (när platshållaren är egennamn som `English`/`Svenska`) | *på English / på Svenska* | **i språkversionen `{{language}}`** (eller **med språket `{{language}}`**) så att stor bokstav och främmande språknamn flyter naturligt. |
+| **Leave / Leaves** (HR-system) | *Löv / Lämna* | **Ledighet / Frånvaro** (*Leaves Per Year* → **Ledighetsdagar per år**, *Leave Management* → **Frånvarohantering**). |
+| **Pay grade** (HR/lön) | *Betala betyg* | **Lönegrad / Lönegrupp**. |
+| **Head / Heads** (HR/organisation) | *Huvud / Beger sig* | **Chef / Avdelningschefer**. |
+| **Cash** (delad nyckel i bank + bokföring) | *Kontantmetoden* (fel i bankkontokolumn!) | **Kontant** (fungerar för både kontantkonto och kontantmetod när samma nyckel används på båda ställena). |
+| **On generation / delivery mode** (återkommande faktura) | *Vid förfallodatum* (det är betalningsdatumet!) | **Vid utställande / Vid generering**. |
+| **Every `N` years** (kalendrar/återkommande) | *Varje N år* | **Vart `N`:e år** (t.ex. `Vart %@:e år`). |
+| **H and V** (grafik/layout) | *H och V* (betyder *Höger och Vänster* på svenska!) | **Vågrätt och lodrätt** (skriv ut — använd aldrig `H`/`V` för *Horizontal/Vertical* på svenska!). |
+| **Drop shadow** (grafik/video) | *Släppskugga* | **Slagskugga**. |
+| **Lens** (foto/video/optik) | *Lins* | **Objektiv** (för kamera-/optikeffekter). |
+| **Bar / Beat / Meter / Clipping** (ljud/DAW) | *Fält / Slag / Mätare / Urklipp* | **Takt / Slag / Taktart / Klippning** (*Clip* = **Klipp**, *Metering* = **Mätning**, *Fader* = **Regel**, *Pan* = **Panorering**, *Velocity* = **Anslagsstyrka**). |
+| **Weight / Light / Black / Scripts** (typografi) | *Tjocklek / Ljust / Svart / Skript* | **Vikt / Mager / Ultrafet / Skriftsystem** (*Oldstyle figures* → **Medievalsiffror**, *Small caps* → **Kapitäler**, *Glyph* → **Glyf**). |
+| **Roughness / Coat / Fuzz / Subsurface / Tiling** (3D/PBR) | *Grovhet / Kappa / Ludd* | **Råhet / Lackskikt / Ludd / Underytspridning / Kakling** (*Ambient Occlusion* → **Omgivningsocklusion**, *Normal map* → **Normalkarta**, *Viewport* → **Vyport**). |
+| **Bilagepåminnelser (e-post)** | Glömmer passivform | Ta alltid med **`bifogas`** (*"Fakturan bifogas."*) utöver `bifogad`/`bifogat`/`bifogade`/`bifogar`/`bilaga`/`bilagor`. |
 
 ---
 
@@ -251,13 +264,14 @@ Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder s
    - Rätt: `användarnamn`, `åtkomstnyckel`, `databasanslutning`, `webbläsarflik`, `säkerhetskopiering`
    - Med engelsk förled eller akronym används bindestreck enligt Språkrådet: `API-nyckel`, `SSH-nyckel`, `Docker-behållare`, `OAuth-leverantör`, `e-postadress`, `2FA-kod`.
 3. **Datum, tid och tal:**
-   - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026`.
-   - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`).
-   - Tal: mellanslag som tusentalsavgränsare och komma som decimaltecken (`1 250,50`) när formatet ligger i strängar.
+   - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026` (utan dansk/tysk ordningstalspunkt efter datumet!).
+   - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`). Om appen har en uttrycklig 12-timmarsväljare, använd kollisionsfria **`fm`** / **`em`** (`{time} fm`, `{time} em`).
+   - Tal: **fast mellanslag** (`\u{a0}`) som tusentalsavgränsare och komma som decimaltecken (`25\u{a0}000`, `1\u{a0}250,50`) i både strängar och talformateringskod.
 4. **Skiljetecken:**
    - Svenska citattecken: raka `"` (i kod/JSON) eller typografiska `”…”` beroende på projektets konvention — blanda inte `“...”` och `„...”`.
-   - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter).
-   - Utropstecken: sparsamt! Svenska användare upplever ofta engelskans många utropstecken som påträngande.
+   - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter — matcha alltid källan exakt om CI kontrollerar ellipsparitet).
+   - Utropstecken och emojis: sparsamt! Svenska användare upplever ofta engelskans många utropstecken som påträngande, och flera projekt förbjuder emojis och utropstecken i rutinmeddelanden.
+   - **Inga danska eller norska lånord:** Granska alltid mot norskt/danskt läckage när `nb`/`da` använts som referens (t.ex. `æ`/`ø`, *dokumenterer*, *gem*, *slet*, *kladde*, *vedhæft*, *indbakke*, *udbakke*, *nøglering*, *indstilling*).
 5. **Plurals (ICU / gettext) och opluraliserade räknare:**
    - Svenska har två pluralformer: `one` (`n == 1`) och `other` (`n != 1`, inklusive `0`).
    - Exempel: `one: "{count} fil"`, `other: "{count} filer"`. (Om källan har `=0`, behåll den, t.ex. `=0: "Inga filer"`.)
