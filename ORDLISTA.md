@@ -63,6 +63,8 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Dropdown** | *Nedrullningsmeny* | **Rullgardinsmeny** (eller bara **Meny**). |
 | **Tooltip** | *Verktygstips* | **Verktygstips** eller **Hjälptext**. |
 | **Breadcrumb** | *Brödsmula* | **Brödsmulor / Länkstig**. |
+| **You're viewing...** | *Du visar...* (betyder *display/show*!) | **Den här sidan visas...** eller **Du tittar på...** (aktivt *visa* på svenska betyder visa upp för någon annan!). |
+| **in `{{language}}`** (när platshållaren är egennamn som `English`/`Svenska`) | *på English / på Svenska* | **i språkversionen `{{language}}`** (eller **med språket `{{language}}`**) så att stor bokstav och främmande språknamn flyter naturligt. |
 
 ---
 
