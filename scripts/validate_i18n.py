@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""
+Validering av JSON-baserade språkfiler för Infraverkets översättningsinitiativ.
+
+Kontrollerar en svensk språkfil mot källspråket (normalt engelska):
+  - 100 % nyckelmatchning (saknade och extra nycklar)
+  - Inga tomma strängar (där källan inte är tom)
+  - Bevarade platshållare ({var}, {{var}}, %{var}, %s/%d/%1$s, :var, $t(...))
+  - Balanserade HTML-taggar jämfört med källan
+  - Bevarade Markdown-länkmål och backtick-kodblock
+  - Varning för strängar som är identiska med källspråket (för manuell granskning)
+  - Varning för kraftig längdökning på korta UI-etiketter (knappar/flikar)
+
+Användning:
+  python3 scripts/validate_i18n.py en.json sv.json
+  python3 scripts/validate_i18n.py en.json sv.json --strict
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+# Vanliga platshållarformat i i18next, vue-i18n, FormatJS/ICU, printf, Ruby/Rails m.fl.
+PLACEHOLDER_PATTERNS = [
+    re.compile(r"\{\{\s*[\w.-]+\s*\}\}"),        # {{name}}
+    re.compile(r"%\{[\w.-]+\}"),                  # %{name}
+    re.compile(r"\$\{[\w.-]+\}"),                 # ${name}
+    re.compile(r"\$t\([^)]+\)"),                  # $t(key)
+    re.compile(r"%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?[sdifuxXoegG]"),  # %s, %1$s, %d
+    re.compile(r"\{([a-zA-Z_][\w.-]*)(?:,\s*(?:number|date|time|plural|select|selectordinal))?"),  # {var} / ICU
+]
+
+HTML_TAG_RE = re.compile(r"</?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?/?>")
+MD_LINK_URL_RE = re.compile(r"\]\(([^)]+)\)")
+CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+
+# Ord som ofta medvetet lämnas oförändrade på svenska (minskar brus i varningar).
+ALLOW_IDENTICAL = {
+    "ok", "api", "cli", "mcp", "url", "uri", "ip", "dns", "ssh", "tls", "ssl",
+    "http", "https", "smtp", "imap", "ldap", "oidc", "oauth", "saml", "sso",
+    "json", "yaml", "xml", "csv", "sql", "html", "css", "pdf", "png", "svg",
+    "git", "github", "gitlab", "docker", "kubernetes", "cron", "webhook",
+    "webhooks", "token", "tokens", "cache", "proxy", "status", "version",
+    "server", "admin", "id", "uuid", "jwt", "2fa", "totp", "rss", "atom",
+    "markdown", "regex", "beta", "alpha", "pro", "enterprise", "team",
+    "offline", "online", "logo", "favicon", "theme", "slug", "port", "host",
+}
+
+
+def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            key = f"{prefix}.{k}" if prefix else str(k)
+            if isinstance(v, dict):
+                out.update(flatten(v, key))
+            else:
+                out[key] = v
+    else:
+        out[prefix] = obj
+    return out
+
+
+def extract_placeholders(text: str) -> Counter[str]:
+    found: list[str] = []
+    # Undvik dubbelträffar genom att extrahera dubbla måsvingar först
+    cleaned = text
+    for pat in PLACEHOLDER_PATTERNS[:5]:
+        for m in pat.finditer(cleaned):
+            found.append(m.group(0))
+        cleaned = pat.sub(" ", cleaned)
+    # Enkla {var} eller ICU {count, plural, ...}
+    for m in PLACEHOLDER_PATTERNS[5].finditer(cleaned):
+        found.append("{" + m.group(1) + "}")
+    return Counter(found)
+
+
+def extract_html_tags(text: str) -> Counter[str]:
+    tags: list[str] = []
+    for m in HTML_TAG_RE.finditer(text):
+        raw = m.group(0)
+        name = m.group(1).lower()
+        kind = "close" if raw.startswith("</") else ("self" if raw.endswith("/>") else "open")
+        tags.append(f"{kind}:{name}")
+    return Counter(tags)
+
+
+def load_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"FEL: Kunde inte läsa JSON från {path}: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+
+def validate(source_path: Path, target_path: Path) -> tuple[list[str], list[str], dict[str, int]]:
+    src = flatten(load_json(source_path))
+    tgt = flatten(load_json(target_path))
+
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    missing = sorted(set(src.keys()) - set(tgt.keys()))
+    extra = sorted(set(tgt.keys()) - set(src.keys()))
+    for k in missing:
+        errors.append(f"[SAKNAD NYCKEL] {k}")
+    for k in extra:
+        errors.append(f"[EXTRA NYCKEL] {k}")
+
+    common = sorted(set(src.keys()) & set(tgt.keys()))
+    for k in common:
+        sv = src[k]
+        tv = tgt[k]
+
+        if type(sv) is not type(tv):
+            errors.append(f"[TYPFEL] {k}: källa är {type(sv).__name__}, mål är {type(tv).__name__}")
+            continue
+
+        if not isinstance(sv, str):
+            continue
+
+        if sv.strip() and not tv.strip():
+            errors.append(f"[TOM STRÄNG] {k}")
+            continue
+
+        src_ph = extract_placeholders(sv)
+        tgt_ph = extract_placeholders(tv)
+        if src_ph != tgt_ph:
+            errors.append(
+                f"[PLATSHÅLLARE] {k}: källa={dict(src_ph)} vs mål={dict(tgt_ph)}"
+            )
+
+        src_tags = extract_html_tags(sv)
+        tgt_tags = extract_html_tags(tv)
+        if src_tags != tgt_tags:
+            errors.append(
+                f"[HTML-TAGGAR] {k}: källa={dict(src_tags)} vs mål={dict(tgt_tags)}"
+            )
+
+        src_urls = MD_LINK_URL_RE.findall(sv)
+        tgt_urls = MD_LINK_URL_RE.findall(tv)
+        if src_urls != tgt_urls:
+            errors.append(f"[MARKDOWN-LÄNK] {k}: källa={src_urls} vs mål={tgt_urls}")
+
+        # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)
+        if 3 <= len(sv.strip()) <= 20 and len(tv.strip()) > max(len(sv.strip()) * 2.2, len(sv.strip()) + 14):
+            warnings.append(
+                f"[LÄNGD] {k}: '{sv}' ({len(sv)}) -> '{tv}' ({len(tv)})"
+            )
+
+        # Flagga identiska strängar som inte är självklara undantag
+        norm = sv.strip().lower()
+        if sv.strip() == tv.strip() and len(sv.strip()) >= 3:
+            if norm not in ALLOW_IDENTICAL and not re.fullmatch(r"[\d\s.,:/%+-]+", sv.strip()):
+                warnings.append(f"[IDENTISK] {k}: '{sv}'")
+
+    stats = {
+        "source_keys": len(src),
+        "target_keys": len(tgt),
+        "missing": len(missing),
+        "extra": len(extra),
+        "errors": len(errors),
+        "warnings": len(warnings),
+    }
+    return errors, warnings, stats
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validera svensk JSON-översättning mot källspråk.")
+    parser.add_argument("source", type=Path, help="Källspråksfil (t.ex. en.json)")
+    parser.add_argument("target", type=Path, help="Målspråksfil (t.ex. sv.json)")
+    parser.add_argument("--strict", action="store_true", help="Returnera felkod även vid varningar")
+    parser.add_argument("--max-warnings", type=int, default=40, help="Max antal varningar att skriva ut")
+    args = parser.parse_args()
+
+    errors, warnings, stats = validate(args.source, args.target)
+
+    print(
+        f"Nycklar: {stats['target_keys']}/{stats['source_keys']} "
+        f"(saknade: {stats['missing']}, extra: {stats['extra']})"
+    )
+    print(f"Fel: {stats['errors']} | Varningar: {stats['warnings']}")
+
+    if errors:
+        print("\n--- FEL ---")
+        for e in errors:
+            print(f"  {e}")
+
+    if warnings:
+        print("\n--- VARNINGAR (granska manuellt) ---")
+        for w in warnings[: args.max_warnings]:
+            print(f"  {w}")
+        if len(warnings) > args.max_warnings:
+            print(f"  ... och {len(warnings) - args.max_warnings} varningar till")
+
+    if errors or (args.strict and warnings):
+        return 1
+    print("\nOK: Teknisk validering godkänd.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

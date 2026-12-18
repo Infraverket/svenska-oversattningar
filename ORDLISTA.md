@@ -1,0 +1,262 @@
+# Svensk IT- och programvaruordlista (Infraverket)
+
+Den här ordlistan är vår gemensamma referens för svenska översättningar av öppen källkod. Syftet är **konsekvens** och **naturlig teknisk svenska** — baserad på Svenska datatermgruppens rekommendationer (Rikstermbanken), Svenska GNOME/KDE/`tp-sv`, Microsofts svenska stilguide och Språkrådets *Svenska skrivregler*.
+
+Om ett enskilt projekt redan har en etablerad svensk ordlista eller starkt avvikande domänbegrepp följer vi projektets interna konsekvens, men avvikelser dokumenteras i projektets översättningsanteckningar.
+
+---
+
+## 1. Falska vänner & domänberoende ord (VARNINGSLISTA)
+
+Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanhanget i källkoden** när du stöter på dessa ord:
+
+| Engelska | Vanligt AI-fel | Rätt översättning (beroende på sammanhang) |
+|---|---|---|
+| **Stock** | *Aktie* | **Lager / Lagersaldo / I lager** (e-handel, ERP, inventarier). *Aktie* enbart i finans-/börsprogram! |
+| **Issue** | *Problem* (överallt) | **Ärende** (ärendehantering, GitHub/Forgejo, support). *Problem* bara vid felbeskrivning. *Utgåva* i publicering. |
+| **Save** | *Rädda* | **Spara** (data/inställningar). |
+| **Clear** | *Klar / Tydlig* | **Rensa** (knapp: *Rensa filter*, *Rensa cache*), **Tydlig** (adjektiv). |
+| **Match** | *Match* (sport) | **Träff / Matchning** (sökning/regex), **Matcha** (verb). |
+| **Submit** | *Underkasta / Skicka in* | **Skicka** (formulär) eller mer specifikt (*Spara*, *Publicera*, *Skapa*). |
+| **Dismiss** | *Avskeda* | **Stäng / Avfärda** (notis, banner, varning). |
+| **Discard** | *Kassera* (ibland klumpigt) | **Förkasta** (*Förkasta ändringar*) eller **Släng** (utkast). |
+| **Commit** | *Begå / Förbinda sig* | **Commit** (i Git-verktyg) eller **Verkställ / Spara** (i databastransaktion). |
+| **Branch** | *Filial / Bransch* | **Gren** (eller **Branch** i utvecklarverktyg där Git-termer hålls konsekventa). |
+| **Pull / Push** | *Dra / Tryck* | **Hämta (pull) / Skicka (push)** i Git/Docker — anpassa till hur teknisk målgruppen är. |
+| **Mount** | *Berg / Montera upp* | **Montera** (filsystem, volym i Linux/Docker). |
+| **Host** | *Värd* (ibland otydligt) | **Värd / Värdnamn / Server** (nätverk), **Drifta / Hosta** (verb). |
+| **Instance** | *Fall / Exempel* | **Instans** (serverinstans, applikationsinstans). |
+| **Directory** | *Register* (ibland) | **Katalog** (filsystem, LDAP/användarkatalog). |
+| **Folder** | *Katalog* (ibland) | **Mapp** (GUI/filhanterare/e-post). |
+| **Library** | *Bibliotek* | **Bibliotek** (kodbibliotek eller mediabibliotek). |
+| **Feed** | *Mata / Foder* | **Flöde** (RSS-flöde, aktivitetsflöde). |
+| **Thread** | *Tråd* | **Tråd** (diskussionstråd, CPU-tråd). |
+| **Seat** | *Säte / Stol* | **Användarplats / Licens** (i SaaS/team-licensiering). |
+| **Billing** | *Fakturor* | **Fakturering**. |
+| **Invoice** | *Kvitto* | **Faktura** (*Receipt* = **Kvitto**). |
+| **Quote** | *Citat* (i affärssystem!) | **Offert** (i CRM/ERP/fakturering), **Citat** (i chatt/editor/forum). |
+| **Lead** | *Bly / Leda* | **Lead / Prospekt** (CRM), **Ingress** (publicering). |
+| **Order** | *Beställning* vs *Ordning* | **Beställning / Order** (e-handel/ERP), **Ordning / Sorteringsordning** (listor). |
+| **Draft** | *Drag / Utkast* | **Utkast** (dokument, e-post, PR). |
+| **Pin / Pinned** | *Nål / Stift* | **Fäst / Fäst överst** (inte *nåla*). *PIN* (kod) = **PIN-kod**. |
+| **Mute / Muted** | *Stum* | **Tysta / Ljud av** (ljud/samtal) eller **Stäng av aviseringar** (chatt/tråd). |
+| **Archive** | *Arkiv* (substantiv) | **Arkivera** (knapp/verb), **Arkiv** (mapp/vy). |
+| **Log** | *Timmerstock* | **Logg** (substantiv), **Logga in / Logga ut** (verb). |
+| **Run** | *Springa* | **Kör** (knapp/kommando), **Körning** (substantiv: *Senaste körning*). |
+| **Trigger** | *Avtryckare* | **Utlösare** (substantiv), **Utlös** (verb). |
+| **Bucket** | *Hink* | **Bucket** (S3/objektlagring — behåll engelska facktermen!). |
+| **Pool** | *Bassäng* | **Pool** (lagringspool, anslutningspool, arbetarpool). |
+| **Rate limit** | *Prisgräns / Hastighetsgräns* | **Anropsgräns / Begränsning av anrop** (API/säkerhet). |
+| **Token** | *Pollett / Tecken* | **Token** (API-token, åtkomsttoken, AI-tokens). |
+| **Prompt** | *Snabb / Uppmaning* | **Prompt** (AI-sammanhang) eller **Fråga / Uppmaning** (CLI/dialog). |
+| **Actually** | *Aktuellt* | **Egentligen / Faktiskt**. |
+| **Eventually** | *Eventuellt* | **Så småningom / Till slut**. |
+| **Currently** | *Strömvis* | **Just nu / För närvarande**. |
+| **Support** | *Stödja* (fel sammanhang) | **Stöd** (tekniskt: *"Stöd för LDAP"*), **Support** (kundsupport). |
+| **Invalid** | *Ogiltig / Invalid* | **Ogiltig** (aldrig *invalid* på svenska!). |
+| **Deprecated** | *Föråldrad* (ibland vagt) | **Utfasad / Avrådd** (API/inställning som ska tas bort). |
+| **Default** | *Standard* | **Standard / Förvald** (t.ex. *Standardvärde*, *Återställ till standard*). |
+| **Override** | *Överköra* | **Åsidosätt** (verb), **Åsidosättning** (substantiv). |
+| **Fallback** | *Fall tillbaka* | **Reserv / Reservlösning / Reservvärde**. |
+| **Toggle** | *Växel* | **Växla** (verb), **Reglage** (UI-komponent). |
+| **Checkbox** | *Kryssbox* | **Kryssruta**. |
+| **Dropdown** | *Nedrullningsmeny* | **Rullgardinsmeny** (eller bara **Meny**). |
+| **Tooltip** | *Verktygstips* | **Verktygstips** eller **Hjälptext**. |
+| **Breadcrumb** | *Brödsmula* | **Brödsmulor / Länkstig**. |
+
+---
+
+## 2. Standardiserade gränssnittstermer (UI)
+
+### Knappar och vanliga åtgärder (imperativ)
+| Engelska | Svenska |
+|---|---|
+| Add | Lägg till |
+| Apply | Verkställ |
+| Back | Tillbaka |
+| Cancel | Avbryt |
+| Close | Stäng |
+| Confirm | Bekräfta |
+| Continue | Fortsätt |
+| Copy | Kopiera |
+| Copy link | Kopiera länk |
+| Create | Skapa |
+| Delete | Ta bort (alt. *Radera* vid permanent destruktiv åtgärd) |
+| Done | Klar |
+| Download | Ladda ner |
+| Duplicate | Duplicera |
+| Edit | Redigera |
+| Enable / Disable | Aktivera / Inaktivera |
+| Export / Import | Exportera / Importera |
+| Filter | Filtrera |
+| Hide / Show | Dölj / Visa |
+| Install / Uninstall | Installera / Avinstallera |
+| Invite | Bjud in |
+| Learn more | Läs mer |
+| Load more | Visa fler / Ladda fler |
+| Log in / Sign in | Logga in |
+| Log out / Sign out | Logga ut |
+| Manage | Hantera |
+| Next / Previous | Nästa / Föregående |
+| Open | Öppna |
+| Paste | Klistra in |
+| Preview | Förhandsgranska |
+| Publish / Unpublish | Publicera / Avpublicera |
+| Refresh / Reload | Uppdatera / Ladda om |
+| Remove | Ta bort |
+| Rename | Byt namn |
+| Reply | Svara |
+| Reset | Återställ |
+| Restore | Återställ (från backup/papperskorg) |
+| Retry / Try again | Försök igen |
+| Revoke | Återkalla |
+| Save | Spara |
+| Save changes | Spara ändringar |
+| Search | Sök |
+| Select / Select all | Välj / Markera alla |
+| Send | Skicka |
+| Share | Dela |
+| Sign up / Register | Skapa konto / Registrera dig |
+| Skip | Hoppa över |
+| Sort | Sortera |
+| Start / Stop / Restart | Starta / Stoppa / Starta om |
+| Sync / Synchronize | Synkronisera |
+| Undo / Redo | Ångra / Gör om |
+| Unlink / Disconnect | Koppla bort / Koppla från |
+| Update | Uppdatera |
+| Upload | Ladda upp |
+| View | Visa |
+
+### Navigation, inställningar och struktur
+| Engelska | Svenska |
+|---|---|
+| About | Om |
+| Account | Konto |
+| Activity | Aktivitet |
+| Admin / Administration | Administration (kort: *Admin*) |
+| Advanced | Avancerat |
+| Appearance | Utseende |
+| Audit log | Granskningslogg |
+| Authentication | Autentisering |
+| Authorization | Auktorisering / Behörighet |
+| Backup | Säkerhetskopia / Säkerhetskopiering |
+| Billing | Fakturering |
+| Bookmarks | Bokmärken |
+| Categories | Kategorier |
+| Changelog | Ändringslogg |
+| Comments | Kommentarer |
+| Configuration | Konfiguration |
+| Credentials | Inloggningsuppgifter / Autentiseringsuppgifter |
+| Dark mode / Light mode | Mörkt läge / Ljust läge (alt. *Mörkt tema / Ljust tema*) |
+| Dashboard | Översikt (alt. *Kontrollpanel* i drift-/serververktyg) |
+| Documentation | Dokumentation |
+| Environment | Miljö |
+| Environment variable | Miljövariabel |
+| Favorites | Favoriter |
+| General | Allmänt |
+| Health check | Hälsokontroll |
+| Help | Hjälp |
+| History | Historik |
+| Home | Start (eller *Hem* i konsument-/skrivbordsappar) |
+| Inbox | Inkorg |
+| Integrations | Integrationer |
+| Keyboard shortcuts | Kortkommandon |
+| Language | Språk |
+| Logs | Loggar |
+| Maintenance | Underhåll |
+| Members | Medlemmar |
+| Notifications | Aviseringar |
+| Overview | Översikt |
+| Password | Lösenord |
+| Permissions | Behörigheter |
+| Preferences | Inställningar |
+| Privacy | Integritet |
+| Profile | Profil |
+| Projects | Projekt |
+| Queue | Kö |
+| Recycle bin / Trash | Papperskorg |
+| Role / Roles | Roll / Roller |
+| Schedule | Schema / Schemaläggning |
+| Security | Säkerhet |
+| Self-hosted | Egenhostad / Självhostad (substantiv: *självhosting*) |
+| Server | Server |
+| Session | Session |
+| Settings | Inställningar |
+| Status | Status |
+| Storage | Lagring |
+| Summary | Sammanfattning |
+| System | System |
+| Tags | Taggar (alt. *Etiketter* i ärende-/e-postsystem) |
+| Team | Team |
+| Template | Mall |
+| Theme | Tema |
+| Time zone | Tidszon |
+| Two-factor authentication (2FA) | Tvåfaktorsautentisering (2FA) |
+| Updates | Uppdateringar |
+| Usage | Användning |
+| User / Users | Användare |
+| Username | Användarnamn |
+| Version | Version |
+| Visibility | Synlighet |
+| Workspace | Arbetsyta |
+
+### Tillstånd och återkoppling
+| Engelska | Svenska |
+|---|---|
+| Active / Inactive | Aktiv / Inaktiv |
+| Available / Unavailable | Tillgänglig / Otillgänglig |
+| Connected / Disconnected | Ansluten / Frånkopplad |
+| Copied! | Kopierad! / Kopierat! |
+| Enabled / Disabled | Aktiverad / Inaktiverad |
+| Error | Fel |
+| Failed | Misslyckades |
+| In progress | Pågår |
+| Info | Information |
+| Loading… | Laddar… |
+| Offline / Online | Offline / Online |
+| Pending | Väntar / Väntande |
+| Required | Obligatoriskt |
+| Optional | Valfritt |
+| Saved | Sparat / Sparad |
+| Saving… | Sparar… |
+| Success | Klart / Lyckades |
+| Unknown | Okänd / Okänt |
+| Unsaved changes | Osparade ändringar |
+| Verified / Unverified | Verifierad / Ej verifierad |
+| Warning | Varning |
+
+---
+
+## 3. Facktermer som normalt BEHÅLLS på engelska (eller försvenskas varsamt)
+
+Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder standardtermen:
+
+- **Protokoll, standarder och akronymer:** `API`, `CLI`, `MCP`, `REST`, `GraphQL`, `gRPC`, `SSH`, `TLS`, `SSL`, `DNS`, `DHCP`, `VPN`, `HTTP`, `HTTPS`, `SMTP`, `IMAP`, `LDAP`, `OIDC`, `OAuth`, `SAML`, `SSO`, `JSON`, `YAML`, `XML`, `CSV`, `SQL`, `URL`, `URI`, `IP`, `UUID`, `JWT`, `RBAC`, `CORS`, `CI/CD`.
+- **Tekniska begrepp i infrastruktur och utveckling:** `Docker`, `container` (pl. *containrar*), `Kubernetes`, `Pod`, `Webhook` (pl. *webhooks*), `Cron` / `cron-jobb`, `Cache` (*cacha*, *cacheminne*), `Proxy`, `Reverse proxy` (*omvänd proxy*), `Token` (*API-token*), `Slug`, `Markdown`, `Regex` (*reguljärt uttryck* i nybörjarvänliga appar), `Pull Request` (i Git-verktyg), `Repository` (*kodarkiv* i allmänna texter, *repo/repository* i Git-verktyg), `Bucket` (S3), `Prompt` (AI), `LLM`, `Plugin` (*tillägg* i slutanvändarappar, *plugin* i tekniska verktyg).
+- **Egennamn och produktnamn:** Översätt aldrig varumärken eller produktnamn.
+
+---
+
+## 4. Svenska språkregler i gränssnitt
+
+1. **Sentence case (stor bokstav bara i början av meningen):**
+   - Rätt: `Skapa ny säkerhetskopia`
+   - Fel: `Skapa Ny Säkerhetskopia`
+2. **Sammanskrivningar (aldrig särskrivning):**
+   - Rätt: `användarnamn`, `åtkomstnyckel`, `databasanslutning`, `webbläsarflik`, `säkerhetskopiering`
+   - Med engelsk förled eller akronym används bindestreck enligt Språkrådet: `API-nyckel`, `SSH-nyckel`, `Docker-behållare`, `OAuth-leverantör`, `e-postadress`, `2FA-kod`.
+3. **Datum, tid och tal:**
+   - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026`.
+   - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`).
+   - Tal: mellanslag som tusentalsavgränsare och komma som decimaltecken (`1 250,50`) när formatet ligger i strängar.
+4. **Skiljetecken:**
+   - Svenska citattecken: raka `"` (i kod/JSON) eller typografiska `”…”` beroende på projektets konvention — blanda inte `“...”` och `„...”`.
+   - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter).
+   - Utropstecken: sparsamt! Svenska användare upplever ofta engelskans många utropstecken som påträngande.
+5. **Plurals (ICU / gettext):**
+   - Svenska har två pluralformer: `one` (`n == 1`) och `other` (`n != 1`, inklusive `0`).
+   - Exempel: `one: "{count} fil"`, `other: "{count} filer"`. (Om källan har `=0`, behåll den, t.ex. `=0: "Inga filer"`.)
+6. **Undvik direkta översättningar av engelska felmönster:**
+   - `"Failed to load users"` → `"Det gick inte att läsa in användare"` / `"Kunde inte ladda användare"` (inte *"Misslyckades att ladda användare"*).
+   - `"Are you sure you want to delete this item?"` → `"Vill du ta bort det här objektet?"` (kortare och naturligare än *"Är du säker på att du vill…"* när det upprepas överallt, men båda fungerar).
+   - `"Please enter a valid email"` → `"Ange en giltig e-postadress"` (svenska hoppar oftast över *"Vänligen"* i korta formulärvalideringar).

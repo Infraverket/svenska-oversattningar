@@ -1,0 +1,45 @@
+# Infraverkets översättningsinitiativ
+
+Det här arkivet är metodhandboken och navet för **Infraverkets** långsiktiga initiativ för att översätta etablerad öppen källkod till naturlig, korrekt svenska.
+
+- **Publik översikt på webben:** [infraverket.eu/oversattningar/](https://infraverket.eu/oversattningar/)
+- **Programvarukatalogen:** [infraverket.eu/programvara/](https://infraverket.eu/programvara/)
+- **Ansvarig:** Claes Norin, Norin Media AB (`info@infraverket.eu`)
+
+## Varför gör vi detta?
+
+Bra öppen källkod används över hela världen, men för många svenska företag, organisationer, kommuner och hemmalabb är ett engelskt gränssnitt en onödig tröskel. I stället för att bygga nya program från scratch vill vi stärka etablerade open source-projekt — en noggrant gjord svensk översättning i taget.
+
+AI gör det i dag möjligt att översätta programvara snabbare än förr, men **omedveten maskinöversättning utan kontext ger usla resultat** (som när *stock* i en e-handelsbutik blir *"aktie"* i stället för *"lager"*). Därför bygger allt vårt arbete på en fast, dokumenterad metod.
+
+## Innehåll i det här arkivet
+
+| Dokument | Vad det innehåller |
+|---|---|
+| [`METOD.md`](METOD.md) | Hela 6-stegsprocessen: urval, förkontroll, kontextanalys, AI-utkast med ordlista, granskningspass, teknisk validering och PR-etikett. |
+| [`ORDLISTA.md`](ORDLISTA.md) | Vår gemensamma svenska IT- och gränssnittsordlista — inklusive **falska vänner och domänberoende ord** samt vad som *inte* ska översättas. |
+| [`CHECKLISTA.md`](CHECKLISTA.md) | Obligatorisk checklista som bockas av innan någon PR skickas in eller språkpaket publiceras. |
+| [`PR-MALL.md`](PR-MALL.md) | Mall för engelska Pull Requests till upstream + mall för `SVENSKA.md` (manuell installation om en PR dröjer eller aldrig mergas). |
+| [`scripts/validate_i18n.py`](scripts/validate_i18n.py) | Automatiskt Python-skript som kontrollerar nyckeltäckning, platshållare, HTML/Markdown-taggar, ICU-syntax och stränglängder i JSON-språkfiler. |
+
+## Grundprinciper
+
+1. **Kvalitet före tempo.** Hellre några få riktigt bra, välmående översättningar än dussintals hafsiga.
+2. **Respektera projektens arbetssätt.** Använder ett projekt Weblate eller Crowdin, eller avböjer AI-assisterade PR:er i `CONTRIBUTING.md`/`AGENTS.md`, respekterar vi det.
+3. **Kontext före översättning.** Inga isolerade ordlistor i blindo — tvetydiga strängar kollas alltid mot källkod och domän.
+4. **Full transparens.** Vi redovisar öppet i varje PR att AI har använts som arbetsredskap tillsammans med vår ordlista, kontextgranskning och teknisk validering.
+5. **Ingen reklam i gränssnittet.** Aldrig reklamspråk i programmens UI-strängar; eventuell attribution hör hemma i PR-beskrivningen, `SVENSKA.md` eller språkfilens metadata-header där formatet stöder det.
+
+## Översättningsindex
+
+Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket.eu/oversattningar/](https://infraverket.eu/oversattningar/).
+
+| Programvara | Katalogsida | Status | Inskickad | Mergad | Repo / PR |
+|---|---|---|---|---|---|
+| *(Första pilotkandidaterna under urval)* | — | — | — | — | — |
+
+---
+
+## English note for maintainers
+
+This repository documents the methodology, Swedish terminology glossary, QA checklist, and automated validation tooling used by [Infraverket](https://infraverket.eu/oversattningar/) (maintained by Claes Norin / Norin Media AB) when contributing Swedish (`sv` / `sv-SE`) localizations to open-source software. Suggestions, corrections, or translation requests are welcome via GitHub Issues or `info@infraverket.eu`.
