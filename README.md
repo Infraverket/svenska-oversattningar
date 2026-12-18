@@ -20,7 +20,7 @@ AI gör det i dag möjligt att översätta programvara snabbare än förr, men *
 | [`ORDLISTA.md`](ORDLISTA.md) | Vår gemensamma svenska IT- och gränssnittsordlista — inklusive **falska vänner och domänberoende ord** samt vad som *inte* ska översättas. |
 | [`CHECKLISTA.md`](CHECKLISTA.md) | Obligatorisk checklista som bockas av innan någon PR skickas in eller språkpaket publiceras. |
 | [`PR-MALL.md`](PR-MALL.md) | Mall för engelska Pull Requests till upstream + mall för `SVENSKA.md` (manuell installation om en PR dröjer eller aldrig mergas). |
-| [`scripts/validate_i18n.py`](scripts/validate_i18n.py) | Automatiskt Python-skript som kontrollerar nyckeltäckning, platshållare, HTML/Markdown-taggar, ICU-syntax och stränglängder i JSON-språkfiler. |
+| [`scripts/validate_i18n.py`](scripts/validate_i18n.py) | Automatiskt Python-skript som kontrollerar nyckeltäckning, platshållare, HTML/Markdown-taggar, ICU-syntax, förbjudet genitiv-`-s` på varumärken (`--brand`), opluraliserade räknare och stränglängder i JSON-språkfiler. |
 
 ## Grundprinciper
 
@@ -38,6 +38,8 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 |---|---|---|---|---|---|
 | **Hermes Agent** | [infraverket.eu/programvara/hermes-agent/](https://infraverket.eu/programvara/hermes-agent/) | Mergad upstream | 2026-12-09 | 2026-12-11 | [Norin-Media/hermes-lang-sv](https://github.com/Norin-Media/hermes-lang-sv) · [PR #167029](https://github.com/NousResearch/hermes-agent/pull/167029) |
 | **Open Notebook** | [infraverket.eu/programvara/open-notebook/](https://infraverket.eu/programvara/open-notebook/) | PR inskickad | 2026-12-18 | — | [Infraverket/open-notebook](https://github.com/Infraverket/open-notebook/tree/feat/i18n-sv-SE) · [PR #1752](https://github.com/lfnovo/open-notebook/pull/1752) |
+| **Blinko** | [infraverket.eu/programvara/blinko/](https://infraverket.eu/programvara/blinko/) | PR inskickad | 2026-12-18 | — | [Infraverket/blinko](https://github.com/Infraverket/blinko/tree/i18n-sv) · [PR #1308](https://github.com/blinkospace/blinko/pull/1308) |
+| **Krayin CRM** | [infraverket.eu/programvara/krayin-crm/](https://infraverket.eu/programvara/krayin-crm/) | PR inskickad | 2026-12-18 | — | [Infraverket/laravel-crm](https://github.com/Infraverket/laravel-crm/tree/feat/i18n-sv) · [PR #2835](https://github.com/krayin/laravel-crm/pull/2835) |
 
 ---
 
