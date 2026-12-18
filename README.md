@@ -54,6 +54,11 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Probo** | [infraverket.eu/programvara/probo/](https://infraverket.eu/programvara/probo/) | PR inskickad | 2026-12-18 | — | [Infraverket/probo](https://github.com/Infraverket/probo/tree/feat/i18n-sv) · [PR #2670](https://github.com/getprobo/probo/pull/2670) |
 | **Xpra** | [infraverket.eu/programvara/xpra/](https://infraverket.eu/programvara/xpra/) | PR inskickad | 2026-12-18 | — | [Infraverket/xpra](https://github.com/Infraverket/xpra/tree/feat/i18n-sv) · [PR #5226](https://github.com/Xpra-org/xpra/pull/5226) |
 | **Alexandrie** | [infraverket.eu/programvara/alexandrie/](https://infraverket.eu/programvara/alexandrie/) | PR inskickad | 2026-12-18 | — | [Infraverket/Alexandrie](https://github.com/Infraverket/Alexandrie/tree/feat/i18n-sv) · [PR #844](https://github.com/Smaug6739/Alexandrie/pull/844) |
+| **Spliit** | [infraverket.eu/programvara/spliit/](https://infraverket.eu/programvara/spliit/) | PR inskickad | 2026-12-18 | — | [Infraverket/spliit](https://github.com/Infraverket/spliit/tree/feat/i18n-sv-complete) · [PR #729](https://github.com/spliit-app/spliit/pull/729) |
+| **WGDashboard** | [infraverket.eu/programvara/wgdashboard/](https://infraverket.eu/programvara/wgdashboard/) | PR inskickad | 2026-12-18 | — | [Infraverket/WGDashboard](https://github.com/Infraverket/WGDashboard/tree/feat/i18n-sv-complete) · [PR #1435](https://github.com/WGDashboard/WGDashboard/pull/1435) |
+| **geOrchestra** | [infraverket.eu/programvara/georchestra/](https://infraverket.eu/programvara/georchestra/) | PR inskickad | 2026-12-18 | — | [Infraverket/georchestra](https://github.com/Infraverket/georchestra/tree/feat/i18n-sv) · [PR #4711](https://github.com/georchestra/georchestra/pull/4711) |
+| **Padloc** | [infraverket.eu/programvara/padloc/](https://infraverket.eu/programvara/padloc/) | PR inskickad | 2026-12-18 | — | [Infraverket/padloc](https://github.com/Infraverket/padloc/tree/feature/i18n-sv) · [PR #859](https://github.com/padloc/padloc/pull/859) |
+| **EtherCalc** | [infraverket.eu/programvara/ethercalc/](https://infraverket.eu/programvara/ethercalc/) | PR inskickad | 2026-12-18 | — | [Infraverket/ethercalc](https://github.com/Infraverket/ethercalc/tree/feat/i18n-sv) · [PR #887](https://github.com/audreyt/ethercalc/pull/887) |
 
 ---
 

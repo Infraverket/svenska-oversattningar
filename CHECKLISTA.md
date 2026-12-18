@@ -29,7 +29,7 @@ Gå igenom hela listan innan en översättning skickas in som PR eller publicera
 - [ ] `python3 scripts/validate_i18n.py --brand "<Produktnamn>"` (eller formatets motsvarande verktyg som `msgfmt --check`) har körts med 0 fel.
 - [ ] Filformat (UTF-8 utan BOM, radslut, indentering, avslutande radbrytning, sortering) matchar projektets övriga språkfiler.
 - [ ] Svenska är korrekt registrerat i projektets språklista/språkväxlare (om projektet kräver manuell registrering).
-- [ ] Projektets egna linter/i18n-tester/build har körts och passerat (och varje nytt test verifierar faktiskt alla beteenden som testnamnet anger, t.ex. både datumformatering och relativ tid).
+- [ ] Projektets `.github/workflows/*.yml` har kontrollerats och dess egna linter/formaterare/i18n-extraktor/tester/build har körts och passerat (inkl. idempotenta diff-kontroller som `locale:extract` och verifiering av att tekniska CSS-/formelvärden i språkfiler inte har översatts).
 
 ## 4. PR & spårbarhet
 - [ ] Branchen ligger på vår fork under `github.com/Infraverket/<projekt>` och innehåller **endast** ändringar för den svenska översättningen.
