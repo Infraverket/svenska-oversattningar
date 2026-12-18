@@ -36,7 +36,8 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 
 | Programvara | Katalogsida | Status | Inskickad | Mergad | Repo / PR |
 |---|---|---|---|---|---|
-| *(Första pilotkandidaterna under urval)* | — | — | — | — | — |
+| **Hermes Agent** | [infraverket.eu/programvara/hermes-agent/](https://infraverket.eu/programvara/hermes-agent/) | Mergad upstream | 2026-12-09 | 2026-12-11 | [Norin-Media/hermes-lang-sv](https://github.com/Norin-Media/hermes-lang-sv) · [PR #167029](https://github.com/NousResearch/hermes-agent/pull/167029) |
+| **Open Notebook** | [infraverket.eu/programvara/open-notebook/](https://infraverket.eu/programvara/open-notebook/) | PR inskickad | 2026-12-18 | — | [Infraverket/open-notebook](https://github.com/Infraverket/open-notebook/tree/feat/i18n-sv-SE) · [PR #1752](https://github.com/lfnovo/open-notebook/pull/1752) |
 
 ---
 
