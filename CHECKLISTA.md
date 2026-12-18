@@ -11,7 +11,7 @@ Gå igenom hela listan innan en översättning skickas in som PR eller publicera
 - [ ] En kort projektspecifik ordlista (5–20 kärnbegrepp) är framtagen innan översättningen började.
 
 ## 2. Kontext & språk (granskningspass)
-- [ ] Korta/tvetydiga strängar (1–3 ord, t.ex. *Stock*, *Issue*, *Save*, *Clear*, *Quote*, *Draft*, *Run*, *Match*) har kontrollerats mot källkoden för rätt domän och ordklass (knapp = imperativ, rubrik = substantiv, status = particip).
+- [ ] Korta/tvetydiga strängar (1–3 ord, t.ex. *Stock*, *Issue*, *Save*, *Clear*, *Quote*, *Draft*, *Run*, *Match*) har kontrollerats mot källkoden för rätt domän och ordklass (knapp = imperativ, rubrik = substantiv, status = particip), och vid tveksamhet korsrefererade mot projektets norska/danska/tyska/nederländska språkfiler (utan att kopiera tyskt *Sie*/versaler eller nordiska falska vänner).
 - [ ] Konsekvent terminologi i hela appen enligt [`ORDLISTA.md`](ORDLISTA.md) + projektets ordlista.
 - [ ] Normal svensk versalisering (sentence case) — ingen engelsk Title Case i menyer/knappar.
 - [ ] Inga särskrivningar (`användarkonto`, `API-nyckel`, `säkerhetskopiering`).

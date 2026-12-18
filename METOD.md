@@ -52,6 +52,14 @@ När en sträng bara består av 1–3 ord (t.ex. `"Stock"`, `"Run"`, `"Clear"`, 
   - Är det ett **tillstånd/adjektiv** (perfekt particip: *Sparad*, *Stängd*, *Fäst*, *Arkiverad*)?
   - Är det ett **verb i pågående form** (*Sparar…*, *Laddar…*)?
 
+### C. Korsreferera mot nordiska och germanska syskonspråk (`nb`/`no`, `da`, `de`, `nl`)
+Om projektet redan har välskrivna översättningar på **norska (`nb`/`no`)**, **danska (`da`)**, **tyska (`de`)** eller **nederländska (`nl`)**, använd dem gärna som **kompass vid osäkerhet** (tillsammans med engelskan och källkoden):
+- **Bra för:** att snabbt se vilken domänbetydelse ett tvetydigt engelskt ord har (t.ex. *Stock*, *Quote*, *Prune*, *Forget*, *Lead*), vilka tekniska facktermer eller syntaxexempel (t.ex. `<keyid>:<secret>#<instanceid>`, `Token`, `Webhook`) som europeiska språk normalt lämnar oöversatta, hur opluraliserade räknare lösts utan kodändringar, samt hur långa sammansatta etiketter hanteras i trånga menyer.
+- **Viktiga fallgropar (kopiera aldrig blint!):**
+  - **Bedöm referensfilens kvalitet först:** Vissa projekt har gamla eller maskinöversatta `da`/`nb`/`de`-filer — stäm alltid av mot källkoden om något verkar skumt.
+  - **Tyska stilskillnader:** Tyska använder stor bokstav på alla substantiv och ofta formellt *Sie*, medan svenska använder *sentence case* och modernt *du*. Tyskan översätter ibland engelska IT-termer mer bokstavligt än vad svenska användare är vana vid.
+  - **Nordiska falska vänner:** Se upp med t.ex. danska/norska *rart* (konstigt), *rolig* (lugn), danska *frokost* (lunch), *gem* (spara) och norska *lagre* (spara) / *slette* (ta bort). Referensspråket ger **betydelsen**, men ordvalet ska alltid bli naturlig svenska.
+
 ---
 
 ## Steg 3: Översättning i strukturerade pass (med ordlista)
@@ -81,7 +89,7 @@ När utkastet är klart görs ett separat **gransknings- och korrekturläsningsp
 1. **Ordlistekoll:** Översätts samma engelska kärnterm likadant överallt i appen? (Inte *arbetsyta* på ett ställe, *arbetsområde* på nästa och *workspace* på tredje.)
 2. **Falska vänner & svengelska:** Skanna särskilt efter klassiska fallgropar ur [`ORDLISTA.md`](ORDLISTA.md) (*actually → egentligen*, *eventually → så småningom*, *stock → lager*, *library → bibliotek*, *directory → katalog*, *support → stöd*, *invalid → ogiltig*, *failed to → det gick inte att / kunde inte*).
 3. **Särskrivningar, varumärken och böjningsfel:** Kontrollera sammansatta ord, en/ett-kongruens (*en mapp / ett konto*, *ingen / inget / inga*), att **inga produkt- eller varumärkesnamn har fått genitiv-`-s`**, samt att opluraliserade räknaretiketter (`{count} ...`) fungerar grammatiskt även när antalet är `1`.
-4. **Kontextkoll av korta knappar och menyer:** Läs alla 1–2-ordssträngar i ett svep — felöversättningar som *stock → aktie* eller *save → rädda* avslöjas direkt när man granskar dem med domänglasögon.
+4. **Kontextkoll av korta knappar och menyer:** Läs alla 1–2-ordssträngar i ett svep — felöversättningar som *stock → aktie* eller *save → rädda* avslöjas direkt när man granskar dem med domänglasögon. Jämför gärna tveksamma nycklar mot projektets norska, danska eller tyska språkfil om en pålitlig sådan finns.
 5. **Kvarlämnad engelska:** Kontrollera alla strängar som är identiska med engelska — ska de verkligen vara oförändrade (t.ex. `API`, `OK`, `SSH`, produktnamn) eller råkade något missas?
 
 ---
