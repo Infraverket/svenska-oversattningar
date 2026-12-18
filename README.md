@@ -42,6 +42,9 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Krayin CRM** | [infraverket.eu/programvara/krayin-crm/](https://infraverket.eu/programvara/krayin-crm/) | PR inskickad | 2026-12-18 | — | [Infraverket/laravel-crm](https://github.com/Infraverket/laravel-crm/tree/feat/i18n-sv) · [PR #2835](https://github.com/krayin/laravel-crm/pull/2835) |
 | **Backrest** | [infraverket.eu/programvara/backrest/](https://infraverket.eu/programvara/backrest/) | PR inskickad | 2026-12-18 | — | [Infraverket/backrest](https://github.com/Infraverket/backrest/tree/feat/i18n-sv) · [PR #1522](https://github.com/garethgeorge/backrest/pull/1522) |
 | **RAGFlow** | [infraverket.eu/programvara/ragflow/](https://infraverket.eu/programvara/ragflow/) | PR inskickad | 2026-12-18 | — | [Infraverket/ragflow](https://github.com/Infraverket/ragflow/tree/feat/i18n-sv) · [PR #23872](https://github.com/infiniflow/ragflow/pull/23872) |
+| **ChartDB** | [infraverket.eu/programvara/chartdb/](https://infraverket.eu/programvara/chartdb/) | PR inskickad | 2026-12-18 | — | [Infraverket/chartdb](https://github.com/Infraverket/chartdb/tree/feat/i18n-sv) · [PR #1197](https://github.com/chartdb/chartdb/pull/1197) |
+| **Dozzle** | [infraverket.eu/programvara/dozzle/](https://infraverket.eu/programvara/dozzle/) | PR inskickad | 2026-12-18 | — | [Infraverket/dozzle](https://github.com/Infraverket/dozzle/tree/feat/i18n-sv) · [PR #5845](https://github.com/amir20/dozzle/pull/5845) |
+| **ezBookkeeping** | [infraverket.eu/programvara/ezbookkeeping/](https://infraverket.eu/programvara/ezbookkeeping/) | PR inskickad | 2026-12-18 | — | [Infraverket/ezbookkeeping](https://github.com/Infraverket/ezbookkeeping/tree/feat/i18n-sv) · [PR #811](https://github.com/mayswind/ezbookkeeping/pull/811) |
 
 ---
 
