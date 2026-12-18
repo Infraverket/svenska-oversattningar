@@ -18,7 +18,8 @@ Gå igenom hela listan innan en översättning skickas in som PR eller publicera
 - [ ] Konsekvent tilltal (*du*) och naturliga felmeddelanden (inte svengelska *"Misslyckades att…"*).
 - [ ] Inga produkt- eller varumärkesnamn har översatts, ändrats eller böjts — **inget genitiv-`-s`** på t.ex. programnamn eller tredjepartstjänster (skriv *"API-servern för Open Notebook"*, inte *"Open Notebooks API-server"*).
 - [ ] Svensk pluralisering (`one` / `other`) kontrollerad, och opluraliserade inline-räknare (`{count} {t('key')}`) använder en oböjlig svensk form (t.ex. `slutfört`, `misslyckades`, `Valda: {{count}}`) så att `1` aldrig ger pluralfel som `1 slutförda`.
-- [ ] Korta knappar, flikar och tabellrubriker har rimlig längd så de inte spräcker layouten.
+- [ ] Korta knappar, flikar och tabellrubriker har rimlig längd så de inte spräcker layouten (i TUI-program: kontrollera hårdkodade kolumn-/dialogbredder och byte-längdsberoenden i källkoden).
+- [ ] Översatta nyckelordslistor som används i regex/matchning (t.ex. bilagepåminnelser) är kontrollerade i källkoden för att undvika delsträngs-falskträffar när ordgränser (`\b`) saknas.
 - [ ] Strängar som är identiska med engelska har granskats (endast medvetna undantag som `API`, `OK`, `SSH`, produktnamn).
 - [ ] Inga reklaminslag eller ovidkommande texter har lagts in i UI-strängar.
 
