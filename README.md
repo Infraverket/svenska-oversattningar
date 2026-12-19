@@ -94,6 +94,11 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **SoundCraft** | [infraverket.eu/programvara/soundcraft/](https://infraverket.eu/programvara/soundcraft/) | PR inskickad | 2026-12-19 | — | [Infraverket/craft-i18n](https://github.com/Infraverket/craft-i18n/tree/feat/i18n-sv-soundcraft) · [PR #862](https://github.com/storytold/craft-i18n/pull/862) |
 | **MaterialCraft** | [infraverket.eu/programvara/materialcraft/](https://infraverket.eu/programvara/materialcraft/) | PR inskickad | 2026-12-19 | — | [Infraverket/materialcraft](https://github.com/Infraverket/materialcraft/tree/feat/i18n-sv) · [PR #527](https://github.com/storytold/materialcraft/pull/527) |
 | **FontCraft** | — | PR inskickad | 2026-12-19 | — | [Infraverket/craft-i18n](https://github.com/Infraverket/craft-i18n/tree/feat/i18n-sv-fontcraft) · [PR #861](https://github.com/storytold/craft-i18n/pull/861) |
+| **Logseq** | [infraverket.eu/programvara/logseq/](https://infraverket.eu/programvara/logseq/) | PR inskickad | 2026-12-19 | — | [Infraverket/logseq](https://github.com/Infraverket/logseq/tree/feat/i18n-sv) · [PR #15402](https://github.com/logseq/logseq/pull/15402) |
+| **Rakazo** | [infraverket.eu/programvara/rakazo/](https://infraverket.eu/programvara/rakazo/) | PR inskickad | 2026-12-19 | — | [Infraverket/rakazo](https://github.com/Infraverket/rakazo/tree/feat/i18n-sv) · [PR #9427](https://github.com/elie222/rakazo/pull/9427) |
+| **PDFCraft** | [infraverket.eu/programvara/pdfcraft/](https://infraverket.eu/programvara/pdfcraft/) | PR inskickad | 2026-12-19 | — | [Infraverket/pdfcraft](https://github.com/Infraverket/pdfcraft/tree/feat/i18n-sv) · [PR #402](https://github.com/PDFCraftTool/pdfcraft/pull/402) |
+| **Swetrix** | [infraverket.eu/programvara/swetrix/](https://infraverket.eu/programvara/swetrix/) | PR inskickad | 2026-12-19 | — | [Infraverket/swetrix](https://github.com/Infraverket/swetrix/tree/feat/i18n-sv) · [PR #640](https://github.com/Swetrix/swetrix/pull/640) |
+| **lightNVR** | [infraverket.eu/programvara/lightnvr/](https://infraverket.eu/programvara/lightnvr/) | PR inskickad | 2026-12-19 | — | [Infraverket/lightNVR](https://github.com/Infraverket/lightNVR/tree/feat/i18n-sv) · [PR #1878](https://github.com/opensensor/lightNVR/pull/1878) |
 
 ---
 
