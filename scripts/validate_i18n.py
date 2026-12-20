@@ -65,18 +65,34 @@ DEFAULT_BRANDS = [
     "Mistral", "DeepSeek", "Groq", "Stripe", "PayPal", "Apple", "Android",
     "SiYuan", "Zotero", "VS Code", "Rust", "Electron", "Figma", "Photoshop",
     "After Effects", "Premiere Pro", "Blender", "OpenEXR", "ArtCraft", "Microsoft",
+    "Logseq", "Rakazo", "PDFCraft", "lightNVR", "Strapi", "Vendure",
+    "Hoppscotch", "OpenMetadata", "MeshCentral", "ZoneMinder", "Mailu",
+    "Admidio", "Moodle", "Airflow", "BigQuery", "Snowflake", "Databricks",
+    "Redshift", "Kafka", "Lingui",
 ]
 
-# Svenska pluralbundna particip/adjektiv direkt efter en opluraliserad räknare.
+# Svenska pluralbundna eller singularbundna particip/adjektiv direkt efter opluraliserad räknare.
 UNPLURALIZED_COUNT_RE = re.compile(
+    r"(?:"
     r"(?:\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}|%[sd])\s+"
-    r"(slutförda|valda|klara|misslyckade|markerade|aktiva|tillgängliga|uppladdade|sparade)\b",
+    r"(?:slutförda|valda|klara|misslyckade|markerade|aktiva|tillgängliga|uppladdade|sparade|tillagda|borttagna|godkända)"
+    r"|"
+    r"(?:\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}|%[sd])\s+av\s+(?:\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}|%[sd])\s+"
+    r"(?:valt|godkänt|slutfört|markerat|tillagt|borttaget)"
+    r")\b",
     re.IGNORECASE,
 )
 
 # Vanligt danskt/norskt läckage när nb/da använts som referensspråk.
 NORDIC_LEAK_RE = re.compile(
-    r"[æøÆØ]|\b(?:dokumenterer|vedhæft\w*|indbakke\w*|udbakke\w*|nøglering\w*|indstilling\w*|kladde\w*|lagre|slette)\b",
+    r"[æøÆØ]|\b(?:dokumenterer|vedhæft\w*|indbakke\w*|udbakke\w*|nøglering\w*|indstilling\w*|kladde\w*|lagre|slette|adgangskode\w*|bruger\w*|forældre\w*|foreldre\w*|vennligst|venligst|annuller\w*|oprett\w*)\b",
+    re.IGNORECASE,
+)
+
+# Vanliga svengelska-/stilfel vi fångat i riktiga PR-granskningar.
+SWEDISH_STYLE_RE = re.compile(
+    r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*)\b"
+    r"|\bmellan\b[^.!?;]{1,40}\btill\b",
     re.IGNORECASE,
 )
 
@@ -268,6 +284,19 @@ def validate(
         if m_nordic and not NORDIC_LEAK_RE.search(sv):
             warnings.append(
                 f"[NORDISKT LÄCKAGE] {k}: '{m_nordic.group(0)}' i '{tv}'"
+            )
+
+        # Flagga vanliga svengelska-/stilfel från verkliga PR-granskningar
+        m_style = SWEDISH_STYLE_RE.search(tv)
+        if m_style:
+            warnings.append(
+                f"[SVENGELSKA/STIL] {k}: '{m_style.group(0)}' i '{tv}'"
+            )
+        if re.search(r"\bYou(?:'re|\s+are)\s+viewing\b", sv, re.IGNORECASE) and re.search(
+            r"\bDu\s+visar\b", tv, re.IGNORECASE
+        ):
+            warnings.append(
+                f"[SVENGELSKA/STIL] {k}: 'Du visar' för 'You are viewing' i '{tv}' (använd 'Du tittar på' / 'Den här sidan visas')"
             )
 
         # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)

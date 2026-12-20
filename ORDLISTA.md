@@ -70,7 +70,7 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Head / Heads** (HR/organisation) | *Huvud / Beger sig* | **Chef / Avdelningschefer**. |
 | **Cash** (delad nyckel i bank + bokföring) | *Kontantmetoden* (fel i bankkontokolumn!) | **Kontant** (fungerar för både kontantkonto och kontantmetod när samma nyckel används på båda ställena). |
 | **On generation / delivery mode** (återkommande faktura) | *Vid förfallodatum* (det är betalningsdatumet!) | **Vid utställande / Vid generering**. |
-| **Every `N` years** (kalendrar/återkommande) | *Varje N år* | **Vart `N`:e år** (t.ex. `Vart %@:e år`). |
+| **Every `N` years / Repeats every** (kalendrar/återkommande) | *Varje N år* / *Upprepas varje `2 veckor`* | **Vart `N`:e år** (t.ex. `Vart %@:e år`); för etikett framför `2 veckor`/`3 månader`, använd **`Upprepningsintervall`** i stället för *"Upprepas varje"*. Håll även **`Organisatör`** konsekvent i kalendervyer (inte blandat med *Arrangör*). |
 | **H and V** (grafik/layout) | *H och V* (betyder *Höger och Vänster* på svenska!) | **Vågrätt och lodrätt** (skriv ut — använd aldrig `H`/`V` för *Horizontal/Vertical* på svenska!). |
 | **Drop shadow** (grafik/video) | *Släppskugga* | **Slagskugga**. |
 | **Lens** (foto/video/optik) | *Lins* | **Objektiv** (för kamera-/optikeffekter). |
@@ -78,6 +78,19 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Weight / Light / Black / Scripts** (typografi) | *Tjocklek / Ljust / Svart / Skript* | **Vikt / Mager / Ultrafet / Skriftsystem** (*Oldstyle figures* → **Medievalsiffror**, *Small caps* → **Kapitäler**, *Glyph* → **Glyf**). |
 | **Roughness / Coat / Fuzz / Subsurface / Tiling** (3D/PBR) | *Grovhet / Kappa / Ludd* | **Råhet / Lackskikt / Ludd / Underytspridning / Kakling** (*Ambient Occlusion* → **Omgivningsocklusion**, *Normal map* → **Normalkarta**, *Viewport* → **Vyport**). |
 | **Bilagepåminnelser (e-post)** | Glömmer passivform | Ta alltid med **`bifogas`** (*"Fakturan bifogas."*) utöver `bifogad`/`bifogat`/`bifogade`/`bifogar`/`bilaga`/`bilagor`. |
+| **Due / Due date / Assignment is Due / Not due** (skola vs ekonomi) | *Förfaller / Förfallodatum / Uppgiften har förfallit* (fakturajargong!) | **Sista datum** (fungerar för både skoluppgifter och avgifter och krockar inte med `Submission date` = *Inlämningsdatum*), **Uppgiften ska lämnas in**, **Före sista datum**. |
+| **GPA Value / Base Grading Scale** (skola) | *Medelbetygsvärde / Grundbetygsskala* | **Betygsvärde** (enskilt betygs poängvärde, Skolverket), **Oviktat betygsvärde**, **Betygsskalans bas** (numeriskt maxvärde). |
+| **Rotation** (skolschema) | *Schematisk rotation* (= diagrammatisk!) | **Schemarotation**. |
+| **Time In / Time Out** (besökslogg/skolsköterska) | *Ankomsttid / Avgångstid* (tåg/flyg!) | **Tid in / Tid ut**. |
+| **Hide Headers** (brev/utskrifter) | *Dölj rubriker* | **Dölj sidhuvuden**. |
+| **Poll completed** (efter lagd röst) | *Omröstning avslutad* (= stängd!) | **Omröstning besvarad**. |
+| **Visible Between `[start]` to `[end]`** | *Synlig mellan X till Y* (grammatikfel!) | **Visningsperiod** (eller *mellan X och Y* — aldrig *mellan … till* på svenska). |
+| **Negative balance** (betalningsuppmaning) | *Betala in det negativa saldot* | **Betala in underskottet**. |
+| **Have missing `[X]`** | *Har saknade närvarouppgifter* (svengelska!) | **Har oregistrerad närvaro** / **Saknar `[X]`**. |
+| **Grant access for `[users]`** | *Ge åtkomst för valda elever* | **Ge valda elever åtkomst** (eller *åtkomst till*). |
+| **Ungroup by `[X]`** | *Avgruppera per `[X]`* (svengelska!) | **Ta bort gruppering per `[X]`** / **Ta bort familjegruppering**. |
+| **Visit the link** | *Besök följande länk* (anglicism!) | **Öppna följande länk** / **Klicka på följande länk**. |
+| **Major / Minor / Patch** (semver-val) | Blanda *Huvudversion* med *Minor*/*Patch* | Håll samtliga semver-etiketter konsekventa (`Major`, `Minor`, `Patch`) när syskonsträngar behåller engelska beteckningar. |
 
 ---
 
@@ -265,17 +278,19 @@ Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder s
    - Med engelsk förled eller akronym används bindestreck enligt Språkrådet: `API-nyckel`, `SSH-nyckel`, `Docker-behållare`, `OAuth-leverantör`, `e-postadress`, `2FA-kod`.
 3. **Datum, tid och tal:**
    - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026` (utan dansk/tysk ordningstalspunkt efter datumet!).
-   - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`). Om appen har en uttrycklig 12-timmarsväljare, använd kollisionsfria **`fm`** / **`em`** (`{time} fm`, `{time} em`).
+   - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`). Om appen har en uttrycklig 12-timmarsväljare, använd kollisionsfria **`fm`** / **`em`** (`{time} fm`, `{time} em`). Sätt **inte** `"kl. {time}"` om `{time}` kan innehålla både datum och tid (t.ex. `20 dec. 2026 14:30`) — skriv i stället `"Försöker igen {time}"`.
    - Tal: **fast mellanslag** (`\u{a0}`) som tusentalsavgränsare och komma som decimaltecken (`25\u{a0}000`, `1\u{a0}250,50`) i både strängar och talformateringskod.
 4. **Skiljetecken:**
    - Svenska citattecken: raka `"` (i kod/JSON) eller typografiska `”…”` beroende på projektets konvention — blanda inte `“...”` och `„...”`.
-   - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter — matcha alltid källan exakt om CI kontrollerar ellipsparitet).
+   - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter — matcha alltid källan exakt om CI kontrollerar ellipsparitet, men ta bort engelskt mellanslag före `...` i svensk löptext som `Beräknar...`).
+   - Satsradning, samordning och prepositioner: undvik kommatecken mellan två huvudsatser (använd punkt), behåll `"som"` i samordningar (`samtidigt som eller innan`), använd **`före`** (inte *innan*) framför substantiv (`före varning`), och blanda inte `denna` och `det här` i samma mening.
    - Utropstecken och emojis: sparsamt! Svenska användare upplever ofta engelskans många utropstecken som påträngande, och flera projekt förbjuder emojis och utropstecken i rutinmeddelanden.
    - **Inga danska eller norska lånord:** Granska alltid mot norskt/danskt läckage när `nb`/`da` använts som referens (t.ex. `æ`/`ø`, *dokumenterer*, *gem*, *slet*, *kladde*, *vedhæft*, *indbakke*, *udbakke*, *nøglering*, *indstilling*).
 5. **Plurals (ICU / gettext) och opluraliserade räknare:**
    - Svenska har två pluralformer: `one` (`n == 1`) och `other` (`n != 1`, inklusive `0`).
    - Exempel: `one: "{count} fil"`, `other: "{count} filer"`. (Om källan har `=0`, behåll den, t.ex. `=0: "Inga filer"`.)
-   - **När källkoden saknar pluralhantering** (t.ex. `{count} {t('common.completed')}` eller `"{{count}} selected"`): använd inte en svensk pluralform som bara passar för `2+` (`1 slutförda`, `1 valda`). Välj en oböjlig form som fungerar för `0`, `1` och `N`: t.ex. `"slutfört"`, `"klart"`, `"misslyckades"`, eller `"Valda: {{count}}"`.
+   - **När källkoden saknar pluralhantering** (t.ex. `{count} {t('common.completed')}`, `"{{count}} of {{total}} selected"` eller `"+{{count}} added"`): använd varken en pluralform som skär sig vid `1` (*"1 slutförda"*) eller singular neutrum som skär sig vid `3` (*"3 av 5 valt"*, *"3 av 5 godkänt"*). Välj en antalsneutral konstruktion som fungerar för `0`, `1` och `N`: t.ex. `"Valda: {{count}} av {{total}}"`, `"Godkända: {{count}} av {{total}}"`, `"Tillagda: +{{count}}"`, `"Borttagna: −{{count}}"`, `"slutfört"` eller `"misslyckades"`.
+   - **Räknarkolumner i tabeller:** En kolumnrubrik som visar ett antal (t.ex. `Failed Login`, `Associated`, `Eligible`, `Ungraded`) ska stå i **plural** på svenska (**`Misslyckade inloggningar`**, **`Kopplade`**, **`Behöriga`**, **`Obetygsatta`**).
 6. **Undvik direkta översättningar av engelska felmönster:**
    - `"Failed to load users"` → `"Det gick inte att läsa in användare"` / `"Kunde inte ladda användare"` (inte *"Misslyckades att ladda användare"*).
    - `"Are you sure you want to delete this item?"` → `"Vill du ta bort det här objektet?"` (kortare och naturligare än *"Är du säker på att du vill…"* när det upprepas överallt, men båda fungerar).
