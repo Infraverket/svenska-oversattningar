@@ -125,6 +125,7 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Easy!Appointments** | [infraverket.eu/programvara/easy-appointments/](https://infraverket.eu/programvara/easy-appointments/) | PR inskickad | 2026-12-20 | — | [Infraverket/easyappointments](https://github.com/Infraverket/easyappointments/tree/feat/i18n-sv-complete) · [PR #2014](https://github.com/alextselegidis/easyappointments/pull/2014) |
 | **CISO Assistant** | [infraverket.eu/programvara/ciso-assistant/](https://infraverket.eu/programvara/ciso-assistant/) | PR inskickad | 2026-12-20 | — | [Infraverket/ciso-assistant-community](https://github.com/Infraverket/ciso-assistant-community/tree/feat/i18n-sv-complete) · [PR #5629](https://github.com/intuitem/ciso-assistant-community/pull/5629) |
 | **Miniflux** | [infraverket.eu/programvara/miniflux/](https://infraverket.eu/programvara/miniflux/) | PR inskickad | 2026-12-20 | — | [Infraverket/v2](https://github.com/Infraverket/v2/tree/feat/i18n-sv) · [PR #4798](https://github.com/miniflux/v2/pull/4798) |
+| **Vibe** | [infraverket.eu/programvara/vibe/](https://infraverket.eu/programvara/vibe/) | Issue öppnat (CONTRIBUTE.md förbjuder PR) | 2026-12-20 | — | [Infraverket/vibe](https://github.com/Infraverket/vibe/tree/feat/i18n-sv-complete) · [Issue #1807](https://github.com/thewh1teagle/vibe/issues/1807) |
 
 ---
 
