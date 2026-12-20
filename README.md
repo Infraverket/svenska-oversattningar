@@ -129,8 +129,8 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Anarlog** | [infraverket.eu/programvara/anarlog/](https://infraverket.eu/programvara/anarlog/) | PR inskickad | 2026-12-20 | — | [Infraverket/anarlog](https://github.com/Infraverket/anarlog/tree/feat/i18n-sv-complete) · [PR #9104](https://github.com/fastrepl/anarlog/pull/9104) |
 | **Min Browser** | [infraverket.eu/programvara/min-browser/](https://infraverket.eu/programvara/min-browser/) | PR inskickad | 2026-12-20 | — | [Infraverket/min](https://github.com/Infraverket/min/tree/feat/i18n-sv-complete) · [PR #2750](https://github.com/minbrowser/min/pull/2750) |
 | **FreshRSS** | [infraverket.eu/programvara/freshrss/](https://infraverket.eu/programvara/freshrss/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/FreshRSS](https://github.com/Infraverket/FreshRSS/tree/feat/i18n-sv) · [PR #9860](https://github.com/FreshRSS/FreshRSS/pull/9860) |
-| **RustFS** | [infraverket.eu/programvara/rustfs/](https://infraverket.eu/programvara/rustfs/) | PR inskickad | 2026-12-20 | — | [Infraverket/console](https://github.com/Infraverket/console/tree/feat/i18n-sv) · [PR #352](https://github.com/rustfs/console/pull/352) |
-| **Strata** | [infraverket.eu/programvara/strata/](https://infraverket.eu/programvara/strata/) | PR inskickad | 2026-12-20 | — | [Infraverket/strata](https://github.com/Infraverket/strata/tree/feat/i18n-sv) · [PR #3551](https://github.com/lgse/strata/pull/3551) |
+| **RustFS** | [infraverket.eu/programvara/rustfs/](https://infraverket.eu/programvara/rustfs/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/console](https://github.com/Infraverket/console/tree/feat/i18n-sv) · [PR #352](https://github.com/rustfs/console/pull/352) |
+| **Strata** | [infraverket.eu/programvara/strata/](https://infraverket.eu/programvara/strata/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/strata](https://github.com/Infraverket/strata/tree/feat/i18n-sv) · [PR #3551](https://github.com/lgse/strata/pull/3551) |
 
 ---
 
