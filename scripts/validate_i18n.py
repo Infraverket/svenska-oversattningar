@@ -6,7 +6,9 @@ Kontrollerar en svensk språkfil mot källspråket (normalt engelska):
   - 100 % nyckelmatchning (saknade och extra nycklar)
   - Inga tomma strängar (där källan inte är tom)
   - Bevarade platshållare ({0}, {var}, {{var}}, %{var}, ${var}, %s/%d/%1$s, %VAR%, [[[VAR]]], $t(...))
+  - Paraglide v2-pluralarrayer (typparitet, declarations/selectors/match-nycklar samt validering av varje gren)
   - Balanserade HTML-taggar jämfört med källan (samt trasiga taggar som < br / >)
+  - Läckta auto-översättningsprompter (t.ex. instruktionstext som hamnat i en UI-sträng)
   - Bevarade Markdown-länkmål och backtick-kodblock
   - Förbjudet genitiv-s på produkt- och varumärkesnamn (--brand + kända tekniknamn)
   - Varning för engelskt -s/genitiv på platshållare ({{brandName}}s, {{entity}}s)
@@ -44,6 +46,15 @@ NON_ICU_PLACEHOLDER_PATTERNS = [
 ]
 
 HTML_TAG_RE = re.compile(r"</?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?/?>")
+KNOWN_HTML_TAGS = {
+    "a", "abbr", "b", "blockquote", "br", "button", "cite", "code", "dd", "del",
+    "details", "dfn", "div", "dl", "dt", "em", "figcaption", "figure", "footer",
+    "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "i", "iframe",
+    "img", "input", "ins", "kbd", "label", "li", "link", "main", "mark", "nav",
+    "ol", "option", "p", "pre", "q", "s", "samp", "section", "select", "small",
+    "span", "strong", "sub", "summary", "sup", "svg", "table", "tbody", "td",
+    "textarea", "tfoot", "th", "thead", "time", "tr", "u", "ul", "var", "wbr",
+}
 MALFORMED_HTML_TAG_RE = re.compile(
     r"<\s+/?\s*[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?/?>|</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?/\s+>"
 )
@@ -82,7 +93,10 @@ DEFAULT_BRANDS = [
     "Qwen", "TryPost", "Arch Linux", "Postman", "Insomnia", "OpenAPI",
     "Swagger", "Nextcloud", "Kolab", "VirusTotal", "Intel AMT", "MeshAgent",
     "Symfony", "Twig", "Okta", "Auth0", "Azure", "Looker", "Tableau",
-    "Power BI", "Jira",
+    "Power BI", "Jira", "RustDesk", "Payload", "Easy!Appointments",
+    "CISO Assistant", "Miniflux", "Vibe", "Anarlog", "FreshRSS", "RustFS",
+    "Strata", "Wayland", "PipeWire", "Bitwarden", "1Password", "KeePass",
+    "DuckDuckGo", "AWS", "KDE", "LocalSend", "CalDAV", "Matomo", "Jitsi",
 ]
 
 # Svenska pluralbundna eller singularbundna particip/adjektiv direkt efter opluraliserad räknare.
@@ -103,10 +117,18 @@ NORDIC_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Vanliga svengelska-/stilfel vi fångat i riktiga PR-granskningar.
+# Vanliga svengelska-, stav- och läckagefel vi fångat i riktiga PR-granskningar.
 SWEDISH_STYLE_RE = re.compile(
-    r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*|okej|webläsare\w*|misslyckades\s+att)\b"
-    r"|\bmellan\b[^.!?;]{1,40}\btill\b",
+    r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*|okej|webläsare\w*|misslyckades\s+att"
+    r"|vänligen|autodetektera\w*|hitills|updater\w*|raporter\w*|transkibering\w*|misslydades|collectie\w*)\b"
+    r"|\bmellan\b[^.!?;]{1,40}\btill\b"
+    r"|\bbild/\*|\bprogram/pdf\b",
+    re.IGNORECASE,
+)
+
+# Läckta auto-översättningsprompter som råkat hamna i en UI-sträng (t.ex. Payload CMS general.restoring).
+LEAKED_PROMPT_RE = re.compile(
+    r"(?:Respektera\s+innebörden\s+av\s+den\s+ursprungliga\s+texten|Here\s+is\s+a\s+list\s+of\s+common|Translate\s+the\s+following\s+text|As\s+an\s+AI\s+language\s+model)",
     re.IGNORECASE,
 )
 
@@ -208,6 +230,13 @@ def extract_html_tags(text: str) -> Counter[str]:
     for m in HTML_TAG_RE.finditer(text):
         raw = m.group(0)
         name = m.group(1).lower()
+        # Ignorera bokstavliga vinkelparenteser runt platshållartext (t.ex. "<No {{label}}>" -> "<Ingen {{label}}>")
+        # när taggnamnet inte är en känd HTML-tagg och saknar HTML-attribut ("=") eller egen stängning ("</" / "/>").
+        is_closing_or_self = raw.startswith("</") or raw.endswith("/>")
+        has_attr = "=" in raw
+        has_space = " " in raw
+        if has_space and not has_attr and not is_closing_or_self and name not in KNOWN_HTML_TAGS:
+            continue
         kind = "close" if raw.startswith("</") else ("self" if raw.endswith("/>") else "open")
         tags.append(f"{kind}:{name}")
     return Counter(tags)
@@ -232,6 +261,155 @@ def build_brand_patterns(extra_brands: list[str]) -> list[tuple[str, re.Pattern[
         pat = re.compile(rf"(?<![\wÅÄÖåäö]){re.escape(name)}s(?![\wÅÄÖåäö-])")
         patterns.append((name, pat))
     return patterns
+
+
+def _validate_string_pair(
+    k: str,
+    sv: str,
+    tv: str,
+    brand_patterns: list[tuple[str, re.Pattern[str]]],
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    if sv.strip() and not tv.strip():
+        errors.append(f"[TOM STRÄNG] {k}")
+        return
+
+    if LEAKED_PROMPT_RE.search(tv) and not LEAKED_PROMPT_RE.search(sv):
+        errors.append(f"[LÄCKT PROMPT] {k}: misstänkt läckt LLM-instruktion i '{tv[:90]}...'")
+    elif len(sv.strip()) <= 40 and len(tv.strip()) >= 250:
+        warnings.append(f"[LÄCKT PROMPT?] {k}: extrem längdökning ({len(sv)} -> {len(tv)} tecken)")
+
+    src_ph = extract_placeholders(sv)
+    tgt_ph = extract_placeholders(tv)
+    if src_ph != tgt_ph:
+        errors.append(
+            f"[PLATSHÅLLARE] {k}: källa={dict(src_ph)} vs mål={dict(tgt_ph)}"
+        )
+
+    src_tags = extract_html_tags(sv)
+    tgt_tags = extract_html_tags(tv)
+    if src_tags != tgt_tags:
+        errors.append(
+            f"[HTML-TAGGAR] {k}: källa={dict(src_tags)} vs mål={dict(tgt_tags)}"
+        )
+
+    m_bad_html = MALFORMED_HTML_TAG_RE.search(tv)
+    if m_bad_html and not MALFORMED_HTML_TAG_RE.search(sv):
+        errors.append(
+            f"[HTML-TAGG/SYNTAX] {k}: trasig HTML-tagg '{m_bad_html.group(0)}' i '{tv}'"
+        )
+
+    src_urls = MD_LINK_URL_RE.findall(sv)
+    tgt_urls = MD_LINK_URL_RE.findall(tv)
+    if src_urls != tgt_urls:
+        errors.append(f"[MARKDOWN-LÄNK] {k}: källa={src_urls} vs mål={tgt_urls}")
+
+    # Kontrollera förbjudet genitiv-s på produkt- och varumärkesnamn
+    for brand, bpat in brand_patterns:
+        if bpat.search(tv) and not bpat.search(sv):
+            errors.append(
+                f"[VARUMÄRKE/GENITIV] {k}: '{brand}s' i '{tv}' (skriv om med preposition i stället)"
+            )
+
+    # Flagga engelskt -s/genitiv klistrat direkt på en platshållare ({{brandName}}s, {{entity}}s, {{name}}s)
+    # (hoppa över kompakta sekundangivelser som "{{count}}s" när källan själv har exakt samma mönster)
+    m_ph_gen = PLACEHOLDER_GENITIVE_RE.search(tv)
+    if m_ph_gen:
+        tok = m_ph_gen.group(0)
+        is_seconds_unit = tok in sv and bool(
+            re.search(r"(?:count|sec|secs|second|seconds|time|duration|delay|timeout|ttl)", tok, re.IGNORECASE)
+        )
+        if not is_seconds_unit:
+            warnings.append(
+                f"[PLATSHÅLLARE/GENITIV] {k}: '{tok}' i '{tv}' (skriv om utan -s direkt efter platshållare)"
+            )
+
+    # Flagga svenska trippelkonsonanter (t.ex. Måtttyp, Etiketttyp, fjärrregister)
+    tv_prose = CODE_SPAN_RE.sub(" ", URL_RE.sub(" ", tv))
+    m_triple = TRIPLE_CONSONANT_RE.search(tv_prose)
+    if m_triple and m_triple.group(0) not in sv:
+        warnings.append(
+            f"[TRIPPELKONSONANT] {k}: '{m_triple.group(0)}' i '{tv}' (använd bindestreck eller omformulera)"
+        )
+
+    # Flagga tappade eller tillagda inledande/avslutande mellanslag i korta inline-fragment
+    if "\n" not in sv and "\n" not in tv and sv.strip() and tv.strip() and len(sv.strip()) <= 35:
+        if sv.startswith(" ") != tv.startswith(" ") or sv.endswith(" ") != tv.endswith(" "):
+            warnings.append(
+                f"[MELLANSLAG] {k}: inledande/avslutande blanksteg skiljer sig mot källan ('{sv}' vs '{tv}')"
+            )
+
+    # Flagga opluraliserade räknare med pluralbundet svenskt particip/adjektiv
+    if UNPLURALIZED_COUNT_RE.search(tv) and not re.search(r"(?:_(zero|one|two|few|many|other)|\.match\.[^.]+)$", k):
+        warnings.append(
+            f"[PLURAL/RÄKNARE] {k}: '{tv}' (kontrollera vad som visas vid antal = 1)"
+        )
+
+    # Flagga misstänkt danskt/norskt läckage (när det inte redan finns i källtexten)
+    m_nordic = NORDIC_LEAK_RE.search(tv)
+    if m_nordic and not NORDIC_LEAK_RE.search(sv):
+        warnings.append(
+            f"[NORDISKT LÄCKAGE] {k}: '{m_nordic.group(0)}' i '{tv}'"
+        )
+
+    # Flagga vanliga svengelska-/stilfel från verkliga PR-granskningar
+    m_style = SWEDISH_STYLE_RE.search(tv)
+    if m_style:
+        warnings.append(
+            f"[SVENGELSKA/STIL] {k}: '{m_style.group(0)}' i '{tv}'"
+        )
+    if re.search(r"\bYou(?:'re|\s+are)\s+viewing\b", sv, re.IGNORECASE) and re.search(
+        r"\bDu\s+visar\b", tv, re.IGNORECASE
+    ):
+        warnings.append(
+            f"[SVENGELSKA/STIL] {k}: 'Du visar' för 'You are viewing' i '{tv}' (använd 'Du tittar på' / 'Den här sidan visas')"
+        )
+
+    # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)
+    if 3 <= len(sv.strip()) <= 20 and len(tv.strip()) > max(len(sv.strip()) * 2.2, len(sv.strip()) + 14):
+        warnings.append(
+            f"[LÄNGD] {k}: '{sv}' ({len(sv)}) -> '{tv}' ({len(tv)})"
+        )
+
+    # Flagga identiska strängar som inte är självklara undantag
+    norm = sv.strip().lower()
+    if sv.strip() == tv.strip() and len(sv.strip()) >= 3:
+        if norm not in ALLOW_IDENTICAL and not re.fullmatch(r"[\d\s.,:/%+-]+", sv.strip()):
+            warnings.append(f"[IDENTISK] {k}: '{sv}'")
+
+
+def _validate_paraglide_list(
+    k: str,
+    sv: list[Any],
+    tv: list[Any],
+    brand_patterns: list[tuple[str, re.Pattern[str]]],
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    if len(sv) != len(tv):
+        errors.append(f"[PARAGLIDE/LISTA] {k}: längd källa={len(sv)} vs mål={len(tv)}")
+        return
+    for idx, (si, ti) in enumerate(zip(sv, tv)):
+        if isinstance(si, dict) and isinstance(ti, dict) and "match" in si:
+            if si.get("declarations") != ti.get("declarations"):
+                errors.append(f"[PARAGLIDE/DECLARATIONS] {k}[{idx}]: avvikande declarations")
+            if si.get("selectors") != ti.get("selectors"):
+                errors.append(f"[PARAGLIDE/SELECTORS] {k}[{idx}]: avvikande selectors")
+            sm = si.get("match", {})
+            tm = ti.get("match", {})
+            if not isinstance(sm, dict) or not isinstance(tm, dict):
+                errors.append(f"[PARAGLIDE/MATCH] {k}[{idx}]: match måste vara objekt")
+                continue
+            if set(sm.keys()) != set(tm.keys()):
+                errors.append(
+                    f"[PARAGLIDE/MATCH-NYCKLAR] {k}[{idx}]: källa={sorted(sm)} vs mål={sorted(tm)}"
+                )
+            for mk in sorted(set(sm.keys()) & set(tm.keys())):
+                if isinstance(sm[mk], str) and isinstance(tm[mk], str):
+                    _validate_string_pair(f"{k}[{idx}].match.{mk}", sm[mk], tm[mk], brand_patterns, errors, warnings)
+        elif isinstance(si, str) and isinstance(ti, str):
+            _validate_string_pair(f"{k}[{idx}]", si, ti, brand_patterns, errors, warnings)
 
 
 def validate(
@@ -262,110 +440,14 @@ def validate(
             errors.append(f"[TYPFEL] {k}: källa är {type(sv).__name__}, mål är {type(tv).__name__}")
             continue
 
+        if isinstance(sv, list):
+            _validate_paraglide_list(k, sv, tv, brand_patterns, errors, warnings)
+            continue
+
         if not isinstance(sv, str):
             continue
 
-        if sv.strip() and not tv.strip():
-            errors.append(f"[TOM STRÄNG] {k}")
-            continue
-
-        src_ph = extract_placeholders(sv)
-        tgt_ph = extract_placeholders(tv)
-        if src_ph != tgt_ph:
-            errors.append(
-                f"[PLATSHÅLLARE] {k}: källa={dict(src_ph)} vs mål={dict(tgt_ph)}"
-            )
-
-        src_tags = extract_html_tags(sv)
-        tgt_tags = extract_html_tags(tv)
-        if src_tags != tgt_tags:
-            errors.append(
-                f"[HTML-TAGGAR] {k}: källa={dict(src_tags)} vs mål={dict(tgt_tags)}"
-            )
-
-        m_bad_html = MALFORMED_HTML_TAG_RE.search(tv)
-        if m_bad_html and not MALFORMED_HTML_TAG_RE.search(sv):
-            errors.append(
-                f"[HTML-TAGG/SYNTAX] {k}: trasig HTML-tagg '{m_bad_html.group(0)}' i '{tv}'"
-            )
-
-        src_urls = MD_LINK_URL_RE.findall(sv)
-        tgt_urls = MD_LINK_URL_RE.findall(tv)
-        if src_urls != tgt_urls:
-            errors.append(f"[MARKDOWN-LÄNK] {k}: källa={src_urls} vs mål={tgt_urls}")
-
-        # Kontrollera förbjudet genitiv-s på produkt- och varumärkesnamn
-        for brand, bpat in brand_patterns:
-            if bpat.search(tv) and not bpat.search(sv):
-                errors.append(
-                    f"[VARUMÄRKE/GENITIV] {k}: '{brand}s' i '{tv}' (skriv om med preposition i stället)"
-                )
-
-        # Flagga engelskt -s/genitiv klistrat direkt på en platshållare ({{brandName}}s, {{entity}}s, {{name}}s)
-        # (hoppa över kompakta sekundangivelser som "{{count}}s" när källan själv har exakt samma mönster)
-        m_ph_gen = PLACEHOLDER_GENITIVE_RE.search(tv)
-        if m_ph_gen:
-            tok = m_ph_gen.group(0)
-            is_seconds_unit = tok in sv and bool(
-                re.search(r"(?:count|sec|secs|second|seconds|time|duration|delay|timeout|ttl)", tok, re.IGNORECASE)
-            )
-            if not is_seconds_unit:
-                warnings.append(
-                    f"[PLATSHÅLLARE/GENITIV] {k}: '{tok}' i '{tv}' (skriv om utan -s direkt efter platshållare)"
-                )
-
-        # Flagga svenska trippelkonsonanter (t.ex. Måtttyp, Etiketttyp, fjärrregister)
-        tv_prose = CODE_SPAN_RE.sub(" ", URL_RE.sub(" ", tv))
-        m_triple = TRIPLE_CONSONANT_RE.search(tv_prose)
-        if m_triple and m_triple.group(0) not in sv:
-            warnings.append(
-                f"[TRIPPELKONSONANT] {k}: '{m_triple.group(0)}' i '{tv}' (använd bindestreck eller omformulera)"
-            )
-
-        # Flagga tappade eller tillagda inledande/avslutande mellanslag i korta inline-fragment
-        if "\n" not in sv and "\n" not in tv and sv.strip() and tv.strip() and len(sv.strip()) <= 35:
-            if sv.startswith(" ") != tv.startswith(" ") or sv.endswith(" ") != tv.endswith(" "):
-                warnings.append(
-                    f"[MELLANSLAG] {k}: inledande/avslutande blanksteg skiljer sig mot källan ('{sv}' vs '{tv}')"
-                )
-
-        # Flagga opluraliserade räknare med pluralbundet svenskt particip/adjektiv
-        if UNPLURALIZED_COUNT_RE.search(tv) and not re.search(r"_(zero|one|two|few|many|other)$", k):
-            warnings.append(
-                f"[PLURAL/RÄKNARE] {k}: '{tv}' (kontrollera vad som visas vid antal = 1)"
-            )
-
-        # Flagga misstänkt danskt/norskt läckage (när det inte redan finns i källtexten)
-        m_nordic = NORDIC_LEAK_RE.search(tv)
-        if m_nordic and not NORDIC_LEAK_RE.search(sv):
-            warnings.append(
-                f"[NORDISKT LÄCKAGE] {k}: '{m_nordic.group(0)}' i '{tv}'"
-            )
-
-        # Flagga vanliga svengelska-/stilfel från verkliga PR-granskningar
-        m_style = SWEDISH_STYLE_RE.search(tv)
-        if m_style:
-            warnings.append(
-                f"[SVENGELSKA/STIL] {k}: '{m_style.group(0)}' i '{tv}'"
-            )
-        if re.search(r"\bYou(?:'re|\s+are)\s+viewing\b", sv, re.IGNORECASE) and re.search(
-            r"\bDu\s+visar\b", tv, re.IGNORECASE
-        ):
-            warnings.append(
-                f"[SVENGELSKA/STIL] {k}: 'Du visar' för 'You are viewing' i '{tv}' (använd 'Du tittar på' / 'Den här sidan visas')"
-            )
-
-        # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)
-        if 3 <= len(sv.strip()) <= 20 and len(tv.strip()) > max(len(sv.strip()) * 2.2, len(sv.strip()) + 14):
-            warnings.append(
-                f"[LÄNGD] {k}: '{sv}' ({len(sv)}) -> '{tv}' ({len(tv)})"
-            )
-
-        # Flagga identiska strängar som inte är självklara undantag
-        norm = sv.strip().lower()
-        if sv.strip() == tv.strip() and len(sv.strip()) >= 3:
-            if norm not in ALLOW_IDENTICAL and not re.fullmatch(r"[\d\s.,:/%+-]+", sv.strip()):
-                warnings.append(f"[IDENTISK] {k}: '{sv}'")
+        _validate_string_pair(k, sv, tv, brand_patterns, errors, warnings)
 
     stats = {
         "source_keys": len(src),

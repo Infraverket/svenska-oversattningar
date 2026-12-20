@@ -113,6 +113,19 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Vektorgrafik (SVG)** | *Sökvägsverktyg / Linecap: Rumpa / samordna / poäng* | **Banverktyg** (*Path Tool*), **Linjeände: rak / rund / fyrkantig** (*Linecap: Butt / Round / Square*), **Linjehörn: fasat / gerat / runt**, **koordinat** (*coordinate*), **uddar** (*star points*), **Rityta** (*Canvas*), **Fästning** (*Snapping*). |
 | **Nätverksövervakning & SNMP** | *Ansökningar / Aktuell / Protokoll / Betygsätt / Kunder / Omröstning / Hamnar / Radie / Grafit / Rökning / Oxiderat* | **Applikationer** (*Applications*), **Ström** (*Current*, A), **Minuter** (*Minutes*, tid), **Hastighet** (*Rate*), **Klienter** (*Clients*), **Pollad / Poller** (*Polled / Poller*), **Portar** (*Ports*), **RADIUS / Graphite / SmokePing / Oxidized** (behåll produkt-/protokollnamn!), **Flyttal** (*Float*, aldrig *flottör*). |
 | **Unmute / Type (verb) / Menubar** | *Avaktivera / Typ / Menybräda* | **Slå på aviseringar / Slå på ljud** (*Unmute* — aldrig motsatsen *Avaktivera*!), **Skriv** (*Type :delete*), **Menyrad** (*Menubar*). |
+| **Write-only** | *Skrivskyddad* (= *read-only*, motsatsen!) | **Endast skrivbar** (t.ex. privata SAML-nycklar och API-hemligheter). |
+| **Speaker / Speakers** | *Högtalare* för talare i transkribering | **Talare** (*Talarigenkänning*, *Talare 1*) när det avser personer i ljud/möten; **Högtalare** enbart för ljudutgångsenhet (kontrollera alltid i källkoden!). |
+| **Left / Leftover** | *Vänster* (riktning!) | **Kvar** (*"950 tecken kvar"*). |
+| **Play sound** | *Spelljud* ("game sound"!) | **Spela upp ljud**. |
+| **Format** (väljare/rubrik) | *Formatera* (verb!) | **Format** (substantiv för export-/filformat; *Formatera* enbart för åtgärd på text eller disk). |
+| **Map mode** (fjärrskrivbord) | *Kartläge* | **Mappningsläge** (1:1-tangentmappning). |
+| **Tenant / Locale** (SaaS & CMS) | *Hyresgäst / Plats / Lokal* | **Klientorganisation** (*Tenant*) och **Språk / Språkinställning** (*Locale*, *All locales* → **Alla språk**). |
+| **Checked / Unchecked / Condition** | *Kontrollerad / Skick* | **Markerad / Omarkerad** (kryssruta) och **Villkor** (regel-/formulärlogik). |
+| **File (meny) / Select all / Inspect element** | *Fil / Välj alla / Inspektera del* | **Arkiv** (standard i skrivbordsmenyrad), **Markera allt** (text/redigering), **Inspektera element** (webbläsare/DevTools). |
+| **GRC & informationssäkerhet** | *Kompositör / Efterlevande objekt / Säkerhetsråd / Fynd / Behandling / Trets regler* | **Sammanställare** (*Composer*), **Uppfyllda krav** (*Compliant items*), **Säkerhetsmeddelanden** (*Security advisories*), **Tillämpad åtgärd** (*Applied control*), **Avvikelse** (*Finding*), **Riskhantering** (*Risk treatment* — håll isär från GDPR *Processing* = **Behandling**!), **Regula de tri** (*Rule of Three*). |
+| **S3 & objektlagring** | Bokstavlig översättning | **Bucket** (behåll), **Objektlås** (*Object Lock*), **Juridisk spärr** (*Legal Hold*), **Kvarhållning** (*Retention*), **Efterlevnad / Styrning** (*Compliance / Governance*), **Livscykelregel** (*Lifecycle rule*), **Avveckling** (*Decommission*), **Förkontroll** (*Preflight*). |
+| **Working plan** (bokningssystem) | *Arbetsplanskonfiguration* | **Arbetsschema** (*Schemaavvikelse* för *Exception*). |
+| **Belarusian** (språklistor) | *Vitryska* | **Belarusiska** (modern svensk standard). |
 
 ---
 
