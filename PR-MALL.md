@@ -15,6 +15,11 @@ Adds a complete Swedish (`sv`) translation for <Project Name> (<version or commi
   - `<path/to/sv.json>` — Swedish translation catalog
   - `<path/to/locale-registry>` — registers `sv` (`Svenska`) in the language switcher *(if applicable)*
 
+### Notable Fixes (Before → After) *(include when refining an existing Swedish file)*
+| Key / English | Was (`sv`) | Now (`sv`) | Why |
+|---|---|---|---|
+| `<key or source>` | `<old mistranslation>` | `<fixed Swedish>` | `<brief reason>` |
+
 ### Quality & Verification
 - Reviewed ambiguous UI strings against component source code to ensure accurate domain terminology and grammar (imperative buttons, sentence case, Swedish compound words, natural error messages).
 - Preserved all interpolation placeholders (`{...}`, `{{...}}`, `%s`), ICU plural rules (`one`/`other`), HTML/Markdown tags, and escape sequences.

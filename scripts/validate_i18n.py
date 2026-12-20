@@ -5,11 +5,14 @@ Validering av JSON-baserade språkfiler för Infraverkets översättningsinitiat
 Kontrollerar en svensk språkfil mot källspråket (normalt engelska):
   - 100 % nyckelmatchning (saknade och extra nycklar)
   - Inga tomma strängar (där källan inte är tom)
-  - Bevarade platshållare ({var}, {{var}}, %{var}, %s/%d/%1$s, :var, $t(...))
-  - Balanserade HTML-taggar jämfört med källan
+  - Bevarade platshållare ({0}, {var}, {{var}}, %{var}, ${var}, %s/%d/%1$s, %VAR%, [[[VAR]]], $t(...))
+  - Balanserade HTML-taggar jämfört med källan (samt trasiga taggar som < br / >)
   - Bevarade Markdown-länkmål och backtick-kodblock
   - Förbjudet genitiv-s på produkt- och varumärkesnamn (--brand + kända tekniknamn)
+  - Varning för engelskt -s/genitiv på platshållare ({{brandName}}s, {{entity}}s)
+  - Varning för svenska trippelkonsonanter (t.ex. Måtttyp, Etiketttyp, fjärrregister)
   - Varning för opluraliserade svenska räknaretiketter ({{count}} slutförda/valda m.fl.)
+  - Varning för tappade/tillagda inledande eller avslutande mellanslag i inline-fragment
   - Varning för strängar som är identiska med källspråket (för manuell granskning)
   - Varning för kraftig längdökning på korta UI-etiketter (knappar/flikar)
 
@@ -28,19 +31,25 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-# Vanliga platshållarformat i i18next, vue-i18n, FormatJS/ICU, printf, Ruby/Rails m.fl.
-PLACEHOLDER_PATTERNS = [
-    re.compile(r"\{\{\s*[\w.-]+\s*\}\}"),        # {{name}}
+# Vanliga icke-ICU-platshållarformat i i18next, vue-i18n, printf, SnappyMail, MeshCentral m.fl.
+# (Enkla {0}/{var} och ICU {count, plural, ...} hanteras separat av _extract_icu_placeholders.)
+NON_ICU_PLACEHOLDER_PATTERNS = [
+    re.compile(r"\[\[\[[\w.-]+\]\]\]"),           # [[[USERNAME]]] (MeshCentral m.fl.)
+    re.compile(r"\{\{\s*[\w.-]+\s*\}\}"),         # {{name}}
     re.compile(r"%\{[\w.-]+\}"),                  # %{name}
     re.compile(r"\$\{[\w.-]+\}"),                 # ${name}
     re.compile(r"\$t\([^)]+\)"),                  # $t(key)
+    re.compile(r"%[A-Z][A-Z0-9_]*%"),             # %COUNT% (SnappyMail m.fl.)
     re.compile(r"%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdifuxXoegG]\b"),  # %s, %1$s, %d (ej "% om" / "% done")
-    re.compile(r"\{\s*([a-zA-Z_][\w.-]*)(?:\s*\}|\s*,\s*(?:number|date|time|plural|select|selectordinal)\b)"),  # {var} / ICU
 ]
 
 HTML_TAG_RE = re.compile(r"</?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?/?>")
+MALFORMED_HTML_TAG_RE = re.compile(
+    r"<\s+/?\s*[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?/?>|</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?/\s+>"
+)
 MD_LINK_URL_RE = re.compile(r"\]\(([^)]+)\)")
 CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 
 # Ord som ofta medvetet lämnas oförändrade på svenska (minskar brus i varningar).
 ALLOW_IDENTICAL = {
@@ -68,7 +77,12 @@ DEFAULT_BRANDS = [
     "Logseq", "Rakazo", "PDFCraft", "lightNVR", "Strapi", "Vendure",
     "Hoppscotch", "OpenMetadata", "MeshCentral", "ZoneMinder", "Mailu",
     "Admidio", "Moodle", "Airflow", "BigQuery", "Snowflake", "Databricks",
-    "Redshift", "Kafka", "Lingui",
+    "Redshift", "Kafka", "Lingui", "Eclipse Theia", "Theia", "PrusaSlicer",
+    "Chamilo", "OpenHands", "SnappyMail", "Grav", "Frappe Books", "Frappe",
+    "Qwen", "TryPost", "Arch Linux", "Postman", "Insomnia", "OpenAPI",
+    "Swagger", "Nextcloud", "Kolab", "VirusTotal", "Intel AMT", "MeshAgent",
+    "Symfony", "Twig", "Okta", "Auth0", "Azure", "Looker", "Tableau",
+    "Power BI", "Jira",
 ]
 
 # Svenska pluralbundna eller singularbundna particip/adjektiv direkt efter opluraliserad räknare.
@@ -91,10 +105,18 @@ NORDIC_LEAK_RE = re.compile(
 
 # Vanliga svengelska-/stilfel vi fångat i riktiga PR-granskningar.
 SWEDISH_STYLE_RE = re.compile(
-    r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*)\b"
+    r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*|okej|webläsare\w*|misslyckades\s+att)\b"
     r"|\bmellan\b[^.!?;]{1,40}\btill\b",
     re.IGNORECASE,
 )
+
+# Engelskt plural-/genitiv-s direkt efter en platshållare ({{brandName}}s, {{entity}}s, {0}s).
+PLACEHOLDER_GENITIVE_RE = re.compile(
+    r"(?:\{\{\s*[\w.-]+\s*\}\}|\{\s*(?:[a-zA-Z_][\w.-]*|\d+)\s*\}|\$\{[\w.-]+\})s(?![\wÅÄÖåäö-])"
+)
+
+# Tre likadana gemena konsonanter i följd inuti ett svenskt ord (t.ex. Måtttyp, Etiketttyp, fjärrregister).
+TRIPLE_CONSONANT_RE = re.compile(r"\b[A-Za-zÅÄÖåäö]*([bcdfghjklmnpqrstvwxz])\1\1[a-zåäö]+\b")
 
 
 def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
@@ -112,11 +134,11 @@ def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
 
 
 def _extract_icu_placeholders(text: str) -> list[str]:
-    """Extrahera {var} och ICU-variabler ({var, plural/select/...}) utan falska träffar på greninnehåll som one {Day}."""
+    """Extrahera {0}/{var} och ICU-variabler ({var, plural/select/...}) utan falska träffar på greninnehåll som one {Day}."""
     found: list[str] = []
     i = 0
     n = len(text)
-    icu_head = re.compile(r"^\s*([a-zA-Z_][\w.-]*)\s*(?:,\s*(number|date|time|plural|select|selectordinal)\b)?")
+    icu_head = re.compile(r"^\s*([a-zA-Z_][\w.-]*|\d+)\s*(?:,\s*(number|date|time|plural|select|selectordinal)\b)?")
     while i < n:
         if text[i] != "{":
             i += 1
@@ -172,11 +194,11 @@ def extract_placeholders(text: str) -> Counter[str]:
     found: list[str] = []
     # Undvik dubbelträffar genom att extrahera dubbla måsvingar m.fl. först
     cleaned = text
-    for pat in PLACEHOLDER_PATTERNS[:5]:
+    for pat in NON_ICU_PLACEHOLDER_PATTERNS:
         for m in pat.finditer(cleaned):
             found.append(m.group(0))
         cleaned = pat.sub(" ", cleaned)
-    # Enkla {var} och nästlade ICU {count, plural, one {...} other {...}}
+    # Enkla {0}/{var} och nästlade ICU {count, plural, one {...} other {...}}
     found.extend(_extract_icu_placeholders(cleaned))
     return Counter(found)
 
@@ -261,6 +283,12 @@ def validate(
                 f"[HTML-TAGGAR] {k}: källa={dict(src_tags)} vs mål={dict(tgt_tags)}"
             )
 
+        m_bad_html = MALFORMED_HTML_TAG_RE.search(tv)
+        if m_bad_html and not MALFORMED_HTML_TAG_RE.search(sv):
+            errors.append(
+                f"[HTML-TAGG/SYNTAX] {k}: trasig HTML-tagg '{m_bad_html.group(0)}' i '{tv}'"
+            )
+
         src_urls = MD_LINK_URL_RE.findall(sv)
         tgt_urls = MD_LINK_URL_RE.findall(tv)
         if src_urls != tgt_urls:
@@ -271,6 +299,34 @@ def validate(
             if bpat.search(tv) and not bpat.search(sv):
                 errors.append(
                     f"[VARUMÄRKE/GENITIV] {k}: '{brand}s' i '{tv}' (skriv om med preposition i stället)"
+                )
+
+        # Flagga engelskt -s/genitiv klistrat direkt på en platshållare ({{brandName}}s, {{entity}}s, {{name}}s)
+        # (hoppa över kompakta sekundangivelser som "{{count}}s" när källan själv har exakt samma mönster)
+        m_ph_gen = PLACEHOLDER_GENITIVE_RE.search(tv)
+        if m_ph_gen:
+            tok = m_ph_gen.group(0)
+            is_seconds_unit = tok in sv and bool(
+                re.search(r"(?:count|sec|secs|second|seconds|time|duration|delay|timeout|ttl)", tok, re.IGNORECASE)
+            )
+            if not is_seconds_unit:
+                warnings.append(
+                    f"[PLATSHÅLLARE/GENITIV] {k}: '{tok}' i '{tv}' (skriv om utan -s direkt efter platshållare)"
+                )
+
+        # Flagga svenska trippelkonsonanter (t.ex. Måtttyp, Etiketttyp, fjärrregister)
+        tv_prose = CODE_SPAN_RE.sub(" ", URL_RE.sub(" ", tv))
+        m_triple = TRIPLE_CONSONANT_RE.search(tv_prose)
+        if m_triple and m_triple.group(0) not in sv:
+            warnings.append(
+                f"[TRIPPELKONSONANT] {k}: '{m_triple.group(0)}' i '{tv}' (använd bindestreck eller omformulera)"
+            )
+
+        # Flagga tappade eller tillagda inledande/avslutande mellanslag i korta inline-fragment
+        if "\n" not in sv and "\n" not in tv and sv.strip() and tv.strip() and len(sv.strip()) <= 35:
+            if sv.startswith(" ") != tv.startswith(" ") or sv.endswith(" ") != tv.endswith(" "):
+                warnings.append(
+                    f"[MELLANSLAG] {k}: inledande/avslutande blanksteg skiljer sig mot källan ('{sv}' vs '{tv}')"
                 )
 
         # Flagga opluraliserade räknare med pluralbundet svenskt particip/adjektiv

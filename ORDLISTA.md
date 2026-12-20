@@ -91,6 +91,25 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Ungroup by `[X]`** | *Avgruppera per `[X]`* (svengelska!) | **Ta bort gruppering per `[X]`** / **Ta bort familjegruppering**. |
 | **Visit the link** | *Besök följande länk* (anglicism!) | **Öppna följande länk** / **Klicka på följande länk**. |
 | **Major / Minor / Patch** (semver-val) | Blanda *Huvudversion* med *Minor*/*Patch* | Håll samtliga semver-etiketter konsekventa (`Major`, `Minor`, `Patch`) när syskonsträngar behåller engelska beteckningar. |
+| **Cancel / OK / Loading…** | *Annullera* / *OKEJ* / *Lastning…* | **Avbryt** (*Makulerad* enbart för makulerade bokföringsposter/ordrar), **OK**, **Laddar… / Läser in…**. |
+| **Body / Headers** (HTTP, API, e-post) | *Kropp / Svarskommitté / Rubriker* | **Innehåll / Meddelandetext** och **Huvuden / Meddelandehuvuden** (*Rubriker* bara för HTML-rubriker H1–H6). |
+| **Credentials** | *Referenser* | **Inloggningsuppgifter / Autentiseringsuppgifter**. |
+| **Assignee** (ärenden/datastyrning) | *Ägare / Tilldelare* | **Ansvarig / Tilldelad** (kollidera aldrig med *Owner* = **Ägare**!). |
+| **Parent / Child / Orphan** (träd, sidor, konton, ontologi) | *Förälder / Barn / Föräldralösa* | **Överordnad / Underordnad** (även *Undersida*, *Underkonto*, *Underordnade*) och **Övergivna** (*övergivna index*). |
+| **Broader / Narrower** (SKOS/ordlistor/ontologi) | *Bredare / Smalare* | **Överordnat begrepp / Underordnat begrepp**. |
+| **Resolution** (ärenden/incidenter vs skärm) | *Upplösning* | **Lösning** (i ärenden/incidenter); *Upplösning* enbart för skärm/bild/video. |
+| **View / View Definition** (SQL-vy) | *Visa definition* | **Vy / Vydefinition**. |
+| **Collapse / Expand** (träd/paneler) | *Komprimera / Kollapsa* | **Fäll ihop / Fäll ut**. |
+| **Impersonate / Impersonation** (IAM/admin) | *Personifiera / Personifiering* | **Agera som / Identitetsväxling**. |
+| **Worksheet** (jämte *Spreadsheet* = *Kalkylblad*) | *Kalkylblad* (kollision!) | **Arbetsblad** (eller *Blad*). |
+| **Tangentnamn** (`Return`, `Enter`, `Escape`, `Shift`, `Tab`, `Insert`, `Win`) | *Återgå, Stiga på, Fly, Flytta, Flik, Föra in, Vinna* | Behåll vedertagna tangentnamn: **Retur / Enter, Escape, Skift, Tab, Insert, Win, Mellanslag**. |
+| **Running / Not running / Kill process** | *Löpning / Springer inte / Avliva process* | **Körs / Körs inte / Avsluta process** (alt. *Tvinga avslut*). |
+| **Pairing / Turn on** (enheter/ström) | *Parning / Sätta på* | **Parkoppling** (*Parkopplingslänk*) / **Slå på** (*Slå av*). |
+| **Port / Charge rate / Wrap / System tray / WebSocket** | *Hamn / Debiteringshastighet / Omslag / Systemfack / Webbuttag* | **Port / Laddningshastighet / Radbrytning / Meddelandefält / WebSocket**. |
+| **Hyphen vs Slash** (validering/slugs) | Förväxlar `-` och `/` | **Bindestreck** (`-`) vs **Snedstreck** (`/`) — kontrollera regexen i källkoden! |
+| **Bokföring & redovisning (ERP)** | *Vinst och förlust / Journalpost / Nuvarande tillgångar / Pengar i handen / Växter och maskiner / Verktygskostnader / Avkastning* | **Resultaträkning** (*Profit & Loss*), **Balansräkning** (*Balance Sheet*), **Råbalans** (*Trial Balance*), **Kontoplan** (*Chart of Accounts*), **Verifikation** (*Journal Entry*), **Kundfordringar / Leverantörsskulder** (*AR/AP*), **Omsättningstillgångar / Kortfristiga skulder** (*Current Assets/Liabilities*), **Debet / Kredit**, **Kreditnota / Debetnota**, **Bokföringsdatum** (*Posting Date*), **Kassa** (*Cash in Hand*), **Anläggningar och maskiner** (*Plants & Machineries*), **El, vatten och värme** (*Utility Expenses*), **Representationskostnader** (*Entertainment Expenses*), **Checkräkningskredit** (*Bank Overdraft*), **Balanserat resultat** (*Retained Earnings*), **Omvänd skattskyldighet** (*Reverse Charge*), **Bortskrivning / Avskrivning** (*Write Off / Depreciation*). |
+| **Lager & kassa (POS)** | *Inventeringsinställningar / Materiell fråga / Avkastning / Betalad förändring / Benämning / Post* | **Lagerinställningar** (*Inventory Settings* — *Inventering* betyder lagerräkning!), **Materialuttag / Materialinleverans** (*Material Issue/Receipt*), **Retur** (*Return*), **Utbetald växel** (*Paid Change*), **Valör** (*Denomination*), **Kassa (POS)** (*POS*). |
+| **3D-utskrift / Slicer** | Bokstavlig maskinöversättning | **Extruder**, **Munstycke** (*Nozzle*), **Utskriftsbädd** (*Print bed*), **Fyllning** (*Infill*), **Stödstrukturer** (*Supports*), **Skikt** (*Layer*), **Söm** (*Seam*), **Brätte / Kjol / Flotte** (*Brim / Skirt / Raft*). |
 
 ---
 
@@ -273,13 +292,17 @@ Tvinga inte fram konstlade svenska nyord när IT-branschen i Sverige använder s
 1. **Sentence case (stor bokstav bara i början av meningen):**
    - Rätt: `Skapa ny säkerhetskopia`
    - Fel: `Skapa Ny Säkerhetskopia`
-2. **Sammanskrivningar (aldrig särskrivning):**
+2. **Sammanskrivningar (aldrig särskrivning eller trippelkonsonant):**
    - Rätt: `användarnamn`, `åtkomstnyckel`, `databasanslutning`, `webbläsarflik`, `säkerhetskopiering`
    - Med engelsk förled eller akronym används bindestreck enligt Språkrådet: `API-nyckel`, `SSH-nyckel`, `Docker-behållare`, `OAuth-leverantör`, `e-postadress`, `2FA-kod`.
-3. **Datum, tid och tal:**
-   - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026` (utan dansk/tysk ordningstalspunkt efter datumet!).
+   - **Inga trippelkonsonanter:** Svenskan tillåter aldrig tre likadana konsonanter i rad — skriv `fjärr-register` (inte *fjärrregister*) eller omformulera (`Mätvärdestyp` i stället för *Måtttyp*, `Typ av etikett` i stället för *Etiketttyp*, `åtkomstskydd` i stället för *tillgångsskydd*).
+   - **Aldrig engelskt `-s` klistrat på platshållare:** Skriv aldrig `{{brandName}}s` eller `{{entity}}s` (ger felaktig varumärkesgenitiv eller trasig svensk plural) — omformulera med preposition (*"infrastrukturen för {{brandName}}"*) eller antalsetikett (*"{{count}} objekt ({{entity}})"*).
+3. **Datum, tid, ordningstal och tal:**
+   - Datum: `YYYY-MM-DD` (ISO 8601) eller `18 dec 2026` / `18 december 2026` (utan dansk/tysk ordningstalspunkt efter datumet!). Månader och veckodagar skrivs med **liten bokstav** på svenska (`januari`–`december`, `måndag`–`söndag`), och korta veckodagsförkortningar är **`Må, Ti, On, To, Fr, Lö, Sö`** (`We` = **`On`**, aldrig *Vi*!).
+   - Ordningstal: svenska använder **`:a`** efter 1 och 2 (utom 11 och 12 → `:e`), aldrig hårdkodat `{{number}}:e` för alla tal!
    - Tid: 24-timmarsklocka (`14:30`, aldrig `2:30 PM`). Om appen har en uttrycklig 12-timmarsväljare, använd kollisionsfria **`fm`** / **`em`** (`{time} fm`, `{time} em`). Sätt **inte** `"kl. {time}"` om `{time}` kan innehålla både datum och tid (t.ex. `20 dec. 2026 14:30`) — skriv i stället `"Försöker igen {time}"`.
    - Tal: **fast mellanslag** (`\u{a0}`) som tusentalsavgränsare och komma som decimaltecken (`25\u{a0}000`, `1\u{a0}250,50`) i både strängar och talformateringskod.
+   - **Språkkod `sv` vs landskod `SE`:** ISO 639-1-koden för svenska är alltid **`sv`** (`sv-SE` / `sv_SE`). Koden **`se`** är **nordsamiska** — kontrollera alltid befintliga filer (t.ex. `relativetimeformat.js`) så ingen tidigare råkat förväxla `se` med `sv`.
 4. **Skiljetecken:**
    - Svenska citattecken: raka `"` (i kod/JSON) eller typografiska `”…”` beroende på projektets konvention — blanda inte `“...”` och `„...”`.
    - Ellips: använd `…` (eller `...` om källspråket konsekvent använder tre punkter — matcha alltid källan exakt om CI kontrollerar ellipsparitet, men ta bort engelskt mellanslag före `...` i svensk löptext som `Beräknar...`).
