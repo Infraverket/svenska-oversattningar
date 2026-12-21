@@ -132,6 +132,8 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **RustFS** | [infraverket.eu/programvara/rustfs/](https://infraverket.eu/programvara/rustfs/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/console](https://github.com/Infraverket/console/tree/feat/i18n-sv) · [PR #352](https://github.com/rustfs/console/pull/352) |
 | **Strata** | [infraverket.eu/programvara/strata/](https://infraverket.eu/programvara/strata/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/strata](https://github.com/Infraverket/strata/tree/feat/i18n-sv) · [PR #3551](https://github.com/lgse/strata/pull/3551) |
 | **Spree Commerce** | [infraverket.eu/programvara/spree/](https://infraverket.eu/programvara/spree/) | PR inskickad | 2026-12-21 | — | [Infraverket/spree](https://github.com/Infraverket/spree/tree/feat/swedish-rails-translations) · [PR #15690](https://github.com/spree/spree/pull/15690) |
+| **Moltis** | [infraverket.eu/programvara/moltis/](https://infraverket.eu/programvara/moltis/) | PR inskickad | 2026-12-21 | — | [Infraverket/moltis](https://github.com/Infraverket/moltis/tree/feat/i18n-sv) · [PR #1421](https://github.com/moltis-org/moltis/pull/1421) |
+| **ISMS Builder** | [infraverket.eu/programvara/isms-builder/](https://infraverket.eu/programvara/isms-builder/) | PR inskickad | 2026-12-21 | — | [Infraverket/isms-builder](https://github.com/Infraverket/isms-builder/tree/feature/i18n-sv) · [PR #137](https://github.com/coolstartnow/isms-builder/pull/137) |
 
 ---
 
