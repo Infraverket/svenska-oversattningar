@@ -144,7 +144,7 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **GlitchTip** | [infraverket.eu/programvara/glitchtip/](https://infraverket.eu/programvara/glitchtip/) | MR inskickad | 2026-12-21 | — | [infraverket/glitchtip-frontend](https://gitlab.com/infraverket/glitchtip-frontend/-/tree/feat/i18n-sv) · [MR !964](https://gitlab.com/glitchtip/glitchtip-frontend/-/merge_requests/964) |
 | **nanobot** | [infraverket.eu/programvara/nanobot/](https://infraverket.eu/programvara/nanobot/) | Mergad upstream | 2026-12-21 | 2026-12-21 | [Infraverket/nanobot](https://github.com/Infraverket/nanobot/tree/feat/i18n-sv) · [Issue #7497](https://github.com/HKUDS/nanobot/issues/7497) · [PR #7500](https://github.com/HKUDS/nanobot/pull/7500) |
 | **SolidCraft** | [infraverket.eu/programvara/solidcraft/](https://infraverket.eu/programvara/solidcraft/) | PR inskickad | 2026-12-21 | — | [Infraverket/solidcraft](https://github.com/Infraverket/solidcraft/tree/feat/i18n-sv) · [PR #35935](https://github.com/tangency-labs/solidcraft/pull/35935) |
-| **Docmost** | [infraverket.eu/programvara/docmost/](https://infraverket.eu/programvara/docmost/) | Crowdin-fil inskickad (Issue #2933) | 2026-12-21 | — | [Infraverket/docmost](https://github.com/Infraverket/docmost/tree/feat/i18n-sv-crowdin) · [Issue #2933](https://github.com/docmost/docmost/issues/2933#issuecomment-7920568104) |
+| **Docmost** | [infraverket.eu/programvara/docmost/](https://infraverket.eu/programvara/docmost/) | Mergad upstream (Crowdin) | 2026-12-21 | 2026-12-21 | [Infraverket/docmost](https://github.com/Infraverket/docmost/tree/feat/i18n-sv-crowdin) · [Issue #2933](https://github.com/docmost/docmost/issues/2933) · [PR #2942](https://github.com/docmost/docmost/pull/2942) |
 
 ---
 
