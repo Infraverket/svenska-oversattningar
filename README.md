@@ -131,6 +131,7 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **FreshRSS** | [infraverket.eu/programvara/freshrss/](https://infraverket.eu/programvara/freshrss/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/FreshRSS](https://github.com/Infraverket/FreshRSS/tree/feat/i18n-sv) · [PR #9860](https://github.com/FreshRSS/FreshRSS/pull/9860) |
 | **RustFS** | [infraverket.eu/programvara/rustfs/](https://infraverket.eu/programvara/rustfs/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/console](https://github.com/Infraverket/console/tree/feat/i18n-sv) · [PR #352](https://github.com/rustfs/console/pull/352) |
 | **Strata** | [infraverket.eu/programvara/strata/](https://infraverket.eu/programvara/strata/) | Mergad upstream | 2026-12-20 | 2026-12-20 | [Infraverket/strata](https://github.com/Infraverket/strata/tree/feat/i18n-sv) · [PR #3551](https://github.com/lgse/strata/pull/3551) |
+| **Spree Commerce** | [infraverket.eu/programvara/spree/](https://infraverket.eu/programvara/spree/) | PR inskickad | 2026-12-21 | — | [Infraverket/spree](https://github.com/Infraverket/spree/tree/feat/swedish-rails-translations) · [PR #15690](https://github.com/spree/spree/pull/15690) |
 
 ---
 
