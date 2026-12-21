@@ -13,6 +13,7 @@ Kontrollerar en svensk språkfil mot källspråket (normalt engelska):
   - Förbjudet genitiv-s på produkt- och varumärkesnamn (--brand + kända tekniknamn)
   - Varning för engelskt -s/genitiv på platshållare ({{brandName}}s, {{entity}}s)
   - Varning för svenska trippelkonsonanter (t.ex. Måtttyp, Etiketttyp, fjärrregister)
+  - Varning för svengelska/stilfel, dubbelpluraler (hooksen/tokensen), GUI/TUI 'bar' -> 'list'-homonymer samt decimalkomma i inmatningsvalidering (0.001 vs 0,001)
   - Varning för opluraliserade svenska räknaretiketter ({{count}} slutförda/valda m.fl.)
   - Varning för tappade/tillagda inledande eller avslutande mellanslag i inline-fragment
   - Varning för strängar som är identiska med källspråket (för manuell granskning)
@@ -100,7 +101,8 @@ DEFAULT_BRANDS = [
     "Electerm", "Harbor", "Semaphore", "WeeChat", "Ghostfolio", "ZeroClaw",
     "Rill", "GlitchTip", "nanobot", "SolidCraft", "solidcore", "Ansible",
     "Terraform", "OpenTofu", "DuckDB", "ClickHouse", "Sentry", "Trivy",
-    "Helm", "Kubernetes",
+    "Helm", "Kubernetes", "Spree", "Mailcow", "MapStore", "NeoMutt",
+    "FreeScout", "HeyForm", "Docmost", "Kestra", "Goose", "OpenClockwork",
 ]
 
 # Svenska pluralbundna eller singularbundna particip/adjektiv direkt efter opluraliserad räknare.
@@ -124,11 +126,29 @@ NORDIC_LEAK_RE = re.compile(
 # Vanliga svengelska-, stav- och läckagefel vi fångat i riktiga PR-granskningar.
 SWEDISH_STYLE_RE = re.compile(
     r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*|okej|webläsare\w*|misslyckades\s+att"
-    r"|vänligen|autodetektera\w*|hitills|updater\w*|raporter\w*|transkibering\w*|misslydades|collectie\w*)\b"
+    r"|vänligen|autodetektera\w*|hitills|updater\w*|raporter\w*|transkibering\w*|misslydades|collectie\w*"
+    r"|huvudlöst\s+läge|faller\s+tillbaka\s+på|datum\s+(?:tillagt|uppdaterat)"
+    r"|hooksen|tokensen|webhooksen|pluginsen|promptsen"
+    r"|saknade\s+\w*inställningar|fyllnadsriktning\w*|returkodflagga\w*|barnprocess\w*|kommaavgränsad\w*"
+    r"|du\s+dödades\s+av|lista\s+över\s+lister|körande\s+\w+-instans\w*)\b"
+    r"|\b(?:är|om)\s+off(?![\wÅÄÖåäö-])"
     r"|\bmellan\b[^.,!?;]{1,40}\btill\b(?!\s+exempel\b)"
     r"|\bbild/\*|\bprogram/pdf\b",
     re.IGNORECASE,
 )
+
+# GUI/TUI 'bar' översatt som 'list' (krockar med 'lista' / 'listobjekt' = <li>; använd 'fält'/'fältobjekt'/'statusfält').
+BAR_LIST_SV_RE = re.compile(
+    r"\b(?:status|titel|inmatnings|hjälp|rot|verktygs|sid|meny|navigerings)list(?:en|er|erna)?\b|\blistobjekt\w*\b",
+    re.IGNORECASE,
+)
+
+# Inmatningsvalidering med decimalpunkt i engelskan (t.ex. "must be at least 0.001") där decimalkomma kan bryta parse::<f64>()/parseFloat().
+INPUT_VALIDATION_EN_RE = re.compile(
+    r"\b(?:must\s+be|at\s+least|at\s+most|greater\s+than|less\s+than|between|minimum|maximum|enter\s+(?:a\s+)?(?:number|value))\b",
+    re.IGNORECASE,
+)
+EN_DECIMAL_RE = re.compile(r"(?<![\w.])\d+\.\d+(?![\w.])")
 
 # Oavsiktligt blanksteg direkt före punkt, komma, kolon eller semikolon (t.ex. fransk/tysk skiljeteckenläcka).
 STRAY_PUNCT_SPACE_RE = re.compile(r"[^\s([{\u00a0] [.,:;](?=\s|$)(?!\.\.)")
@@ -380,6 +400,28 @@ def _validate_string_pair(
         warnings.append(
             f"[SVENGELSKA/STIL] {k}: 'Du visar' för 'You are viewing' i '{tv}' (använd 'Du tittar på' / 'Den här sidan visas')"
         )
+
+    # Flagga GUI/TUI 'bar' översatt som 'list'/'listobjekt' när källan har 'bar' (och inte 'list')
+    m_bar = BAR_LIST_SV_RE.search(tv)
+    if (
+        m_bar
+        and re.search(r"\bbars?\b", sv, re.IGNORECASE)
+        and not re.search(r"\blists?\b", sv, re.IGNORECASE)
+    ):
+        warnings.append(
+            f"[SVENGELSKA/STIL] {k}: '{m_bar.group(0)}' för engelskt 'bar' i '{tv}' (överväg 'fält'/'fältobjekt'/'statusfält' så det inte krockar med 'lista')"
+        )
+
+    # Påminn om att kontrollera parsern när decimalpunkt i inmatningsvalidering gjorts om till decimalkomma
+    if INPUT_VALIDATION_EN_RE.search(sv):
+        for dm in EN_DECIMAL_RE.finditer(sv):
+            en_num = dm.group(0)
+            sv_comma = en_num.replace(".", ",")
+            if sv_comma in tv and en_num not in tv:
+                warnings.append(
+                    f"[DECIMAL/PARSER] {k}: '{en_num}' -> '{sv_comma}' i inmatningsvalidering '{tv}' (kontrollera i källkoden om parsern accepterar decimalkomma eller kräver punkt)"
+                )
+                break
 
     # Kontrollera korta strängar som råkat bli oproportionerligt långa (knappar/flikar)
     if 3 <= len(sv.strip()) <= 20 and len(tv.strip()) > max(len(sv.strip()) * 2.2, len(sv.strip()) + 14):
