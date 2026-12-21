@@ -97,6 +97,10 @@ DEFAULT_BRANDS = [
     "CISO Assistant", "Miniflux", "Vibe", "Anarlog", "FreshRSS", "RustFS",
     "Strata", "Wayland", "PipeWire", "Bitwarden", "1Password", "KeePass",
     "DuckDuckGo", "AWS", "KDE", "LocalSend", "CalDAV", "Matomo", "Jitsi",
+    "Electerm", "Harbor", "Semaphore", "WeeChat", "Ghostfolio", "ZeroClaw",
+    "Rill", "GlitchTip", "nanobot", "SolidCraft", "solidcore", "Ansible",
+    "Terraform", "OpenTofu", "DuckDB", "ClickHouse", "Sentry", "Trivy",
+    "Helm", "Kubernetes",
 ]
 
 # Svenska pluralbundna eller singularbundna particip/adjektiv direkt efter opluraliserad räknare.
@@ -121,10 +125,13 @@ NORDIC_LEAK_RE = re.compile(
 SWEDISH_STYLE_RE = re.compile(
     r"\b(?:avgruppera|har\s+saknade|besök\w*\s+(?:följande\s+|denna\s+|den\s+här\s+)?länk\w*|okej|webläsare\w*|misslyckades\s+att"
     r"|vänligen|autodetektera\w*|hitills|updater\w*|raporter\w*|transkibering\w*|misslydades|collectie\w*)\b"
-    r"|\bmellan\b[^.!?;]{1,40}\btill\b"
+    r"|\bmellan\b[^.,!?;]{1,40}\btill\b(?!\s+exempel\b)"
     r"|\bbild/\*|\bprogram/pdf\b",
     re.IGNORECASE,
 )
+
+# Oavsiktligt blanksteg direkt före punkt, komma, kolon eller semikolon (t.ex. fransk/tysk skiljeteckenläcka).
+STRAY_PUNCT_SPACE_RE = re.compile(r"[^\s([{\u00a0] [.,:;](?=\s|$)(?!\.\.)")
 
 # Läckta auto-översättningsprompter som råkat hamna i en UI-sträng (t.ex. Payload CMS general.restoring).
 LEAKED_PROMPT_RE = re.compile(
@@ -331,6 +338,14 @@ def _validate_string_pair(
     if m_triple and m_triple.group(0) not in sv:
         warnings.append(
             f"[TRIPPELKONSONANT] {k}: '{m_triple.group(0)}' i '{tv}' (använd bindestreck eller omformulera)"
+        )
+
+    # Flagga oavsiktligt blanksteg före punkt, komma, kolon eller semikolon (fransk/tysk läcka)
+    sv_prose = CODE_SPAN_RE.sub(" ", URL_RE.sub(" ", sv))
+    m_punct = STRAY_PUNCT_SPACE_RE.search(tv_prose)
+    if m_punct and not STRAY_PUNCT_SPACE_RE.search(sv_prose):
+        warnings.append(
+            f"[SKILJETECKEN/MELLANSLAG] {k}: '{m_punct.group(0)}' i '{tv}'"
         )
 
     # Flagga tappade eller tillagda inledande/avslutande mellanslag i korta inline-fragment
