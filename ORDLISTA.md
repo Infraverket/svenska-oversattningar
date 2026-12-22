@@ -141,6 +141,11 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **is off / if off** (i svensk löptext) | *är off / om off* | **är inaktiverat (off)** / **om inaktiverat (off)** (behåll värdet `off` inom parentes när det är ett konfigurationsvärde). |
 | **Fulfillment Notification** (e-handel, t.ex. *Spree*) | *Beställning skickad* (fel vid delleverans/upphämtning!) | **Leveransavisering** (täcker både delleverans, full leverans, upphämtning och digitalt). |
 | **Child process / Fill direction / Return code flag / Verbose** | *Barnprocess / Fyllnadsriktning / Returkodflagga / (utförlig)* | **Underprocess**, **Fyllningsriktning**, **Returkodsflagga** (med foge-s!), **(utförligt)** (adverb för `verbose`), **Den `<substantiv>` som körs** (inte klumpigt particip *den körande instansen*). |
+| **Larmhantering & driftövervakning** (*Alerta*) | *Strömavbrott / Lägga på hyllan / Bekräfta / Flaxande* | **Larmpaus** (*Blackout*), **Skjut upp / Återaktivera** (*Shelve / Unshelve*), **Kvittera / Ångra kvittering** (*Ack / Unack*), **fladdrande** (*Flapping*), **Korrelerat** (*Correlated*). |
+| **Extensions** (fil- och e-boksfilter, t.ex. *Calibre-Web*) | *Tillägg* (krockar med plugins/extensions!) | **Filändelser** (när det avser `.epub`/`.pdf`-formatfilter; *Tillägg* enbart för insticksmoduler/webbläsartillägg). |
+| **Username / From Email / Encryption** (äldre maskinöversättningar) | *Smeknamn / Från meddelande / SSL* | **Användarnamn**, **Avsändaradress**, **Kryptering** (skriv aldrig bara *SSL* för generisk *Encryption*). |
+| **PaymentIntent** (Stripe/betalningsflöden, t.ex. *OpnForm*) | *Betalningsavsikt* | **starta betalningen / betalningssession** (översätt inte interna API-objektnamn ordagrant i felmeddelanden till slutanvändare). |
+| **Worktree** (Git/utvecklarverktyg, t.ex. *OpenCode*) | *Arbetsträd / det nya arbetsytan* | **worktree** (behåll etablerad Git-term, utrum *en worktree*, i stället för konstruerat *arbetsträd*). |
 
 ---
 
