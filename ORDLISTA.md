@@ -146,6 +146,10 @@ Det är här maskinöversättningar oftast går snett. **Slå alltid upp sammanh
 | **Username / From Email / Encryption** (äldre maskinöversättningar) | *Smeknamn / Från meddelande / SSL* | **Användarnamn**, **Avsändaradress**, **Kryptering** (skriv aldrig bara *SSL* för generisk *Encryption*). |
 | **PaymentIntent** (Stripe/betalningsflöden, t.ex. *OpnForm*) | *Betalningsavsikt* | **starta betalningen / betalningssession** (översätt inte interna API-objektnamn ordagrant i felmeddelanden till slutanvändare). |
 | **Worktree** (Git/utvecklarverktyg, t.ex. *OpenCode*) | *Arbetsträd / det nya arbetsytan* | **worktree** (behåll etablerad Git-term, utrum *en worktree*, i stället för konstruerat *arbetsträd*). |
+| **Moderation / Loading…** (*Fider*) | *Måtta / Belastning…* | **Moderering** (innehållsmoderering) och **Laddar…** (inte fysisk *belastning*). |
+| **Concurrency** (*listmonk*) | *Konkurrens* | **Samtidighet** (samtidiga trådar/arbetare, inte marknadskonkurrens!). |
+| **Driver / Claims mapping / Live / Prompt hints** (*Memos*) | *Förare / Skadekartläggning / Bo / Snabba tips* | **Drivrutin** (databas/maskinvara), **Mappning av claims** (OIDC/SSO — *skadekartläggning* är försäkring!), **Live** (inte verbet *bo*!), **Prompttips** (AI-prompt, inte adjektivet *snabb*!). |
+| **Property / Key events / Journeys paths** (*Umami*, *Rybbit*) | *Fastighet / Tangentbordshändelser* | **Egenskap** (analyshändelser — aldrig *fastighet*!), **Egendom** (officiell svensk Google Search Console-term: *domänegendom*, *URL-prefixegendom*), **Nyckelhändelser / viktiga interaktioner** (när `Key` ställs mot `All` i sessionsinspelningar), samt **väg / vägar** i användarresor (*Journeys*) till skillnad från URL-**sökväg**. |
 
 ---
 
