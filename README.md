@@ -153,7 +153,7 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **Fider** | [infraverket.eu/programvara/fider/](https://infraverket.eu/programvara/fider/) | PR inskickad | 2026-12-30 | — | [Infraverket/fider](https://github.com/Infraverket/fider/tree/feat/i18n-sv-complete) · [PR #1823](https://github.com/getfider/fider/pull/1823) |
 | **Umami** | [infraverket.eu/programvara/umami/](https://infraverket.eu/programvara/umami/) | PR inskickad | 2026-12-30 | — | [Infraverket/umami](https://github.com/Infraverket/umami/tree/feat/i18n-sv-complete) · [PR #5049](https://github.com/umami-software/umami/pull/5049) |
 | **listmonk** | [infraverket.eu/programvara/listmonk/](https://infraverket.eu/programvara/listmonk/) | PR inskickad | 2026-12-30 | — | [Infraverket/listmonk](https://github.com/Infraverket/listmonk/tree/feat/i18n-sv-complete) · [PR #3474](https://github.com/knadh/listmonk/pull/3474) |
-| **Memos** | [infraverket.eu/programvara/memos/](https://infraverket.eu/programvara/memos/) | PR inskickad | 2026-12-30 | — | [Infraverket/memos](https://github.com/Infraverket/memos/tree/chore/i18n-sv-review) · [PR #6993](https://github.com/usememos/memos/pull/6993) |
+| **Memos** | [infraverket.eu/programvara/memos/](https://infraverket.eu/programvara/memos/) | Mergad upstream | 2026-12-30 | 2026-12-31 | [Infraverket/memos](https://github.com/Infraverket/memos/tree/chore/i18n-sv-review) · [PR #6993](https://github.com/usememos/memos/pull/6993) |
 | **Rybbit** | [infraverket.eu/programvara/rybbit/](https://infraverket.eu/programvara/rybbit/) | PR inskickad | 2026-12-30 | — | [Infraverket/rybbit](https://github.com/Infraverket/rybbit/tree/feat/i18n-sv) · [PR #1449](https://github.com/rybbit-io/rybbit/pull/1449) |
 
 ---
