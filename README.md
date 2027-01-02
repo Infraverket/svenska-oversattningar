@@ -155,6 +155,10 @@ Den fullständiga och filtrerbara katalogen uppdateras löpande på [infraverket
 | **listmonk** | [infraverket.eu/programvara/listmonk/](https://infraverket.eu/programvara/listmonk/) | Mergad upstream | 2026-12-30 | 2026-12-31 | [Infraverket/listmonk](https://github.com/Infraverket/listmonk/tree/feat/i18n-sv-complete) · [PR #3474](https://github.com/knadh/listmonk/pull/3474) |
 | **Memos** | [infraverket.eu/programvara/memos/](https://infraverket.eu/programvara/memos/) | Mergad upstream | 2026-12-30 | 2026-12-31 | [Infraverket/memos](https://github.com/Infraverket/memos/tree/chore/i18n-sv-review) · [PR #6993](https://github.com/usememos/memos/pull/6993) |
 | **Rybbit** | [infraverket.eu/programvara/rybbit/](https://infraverket.eu/programvara/rybbit/) | PR inskickad | 2026-12-30 | — | [Infraverket/rybbit](https://github.com/Infraverket/rybbit/tree/feat/i18n-sv) · [PR #1449](https://github.com/rybbit-io/rybbit/pull/1449) |
+| **Filee** | [infraverket.eu/programvara/filee/](https://infraverket.eu/programvara/filee/) | PR inskickad | 2027-01-02 | — | [Infraverket/Filee](https://github.com/Infraverket/Filee/tree/feat/i18n-sv) · [PR #2762](https://github.com/KnifeLemon/Filee/pull/2762) |
+| **Akaunting** | [infraverket.eu/programvara/akaunting/](https://infraverket.eu/programvara/akaunting/) | PR inskickad | 2027-01-02 | — | [Infraverket/akaunting](https://github.com/Infraverket/akaunting/tree/feat/i18n-sv-complete) · [PR #3499](https://github.com/akaunting/akaunting/pull/3499) |
+| **Hivekeep** | [infraverket.eu/programvara/hivekeep/](https://infraverket.eu/programvara/hivekeep/) | PR inskickad | 2027-01-02 | — | [Infraverket/hivekeep](https://github.com/Infraverket/hivekeep/tree/feat/i18n-sv) · [PR #75](https://github.com/MarlBurroW/hivekeep/pull/75) |
+| **MiBee NVR** | [infraverket.eu/programvara/mibee-nvr/](https://infraverket.eu/programvara/mibee-nvr/) | PR inskickad | 2027-01-02 | — | [Infraverket/MiBeeNvr](https://github.com/Infraverket/MiBeeNvr/tree/feat/i18n-sv) · [PR #1478](https://github.com/Mi-Bee-Studio/MiBeeNvr/pull/1478) |
 
 ---
 
